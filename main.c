@@ -40,8 +40,18 @@
 #include "cybsp.h"
 #include "cy_utils.h"
 
-int main(void)
-{
+#include "PixyCam.h"
+
+//serial monitor debugging
+// #include "print.h"
+#include "stdio.h"
+#include "stdlib.h"
+
+int _write(int file, char *ptr, int len);
+void print_block(PC_OBJ_BLK* block);
+void test_pixy_cam();
+
+int main(void){
     cy_rslt_t result;
 
     /* Initialize the device and board peripherals */
@@ -51,9 +61,57 @@ int main(void)
         CY_ASSERT(0);
     }
 
+
     for (;;)
     {
+
     }
 }
 
-/* [] END OF FILE */
+void test_pixy_cam()
+{
+  XMC_USIC_CH_t* const PC_UART_CH = XMC_USIC1_CH0;
+  XMC_UART_CH_Start(PC_UART_CH);
+  PC_OBJ_BLK block;
+  uint8_t buf[sizeof(PC_OBJ_BLK)];
+
+  while(1){
+    PC_Request_Block(PC_UART_CH, 0xFF);
+    PC_sync(PC_UART_CH);
+    for(int i = 0; i < sizeof(PC_OBJ_BLK); ++i)
+    {
+      buf[i] = XMC_UART_CH_GetReceivedData(PC_UART_CH);
+      printf("byte: %x\n", buf[i]);
+    }
+    printf("\n");
+    PC_Parse_Array(buf, &block);
+    print_block(&block);
+  }
+}
+
+void print_block(PC_OBJ_BLK* block)
+{
+  printf("signature: %x\n", block->signature);
+  printf("x: %x\n",         block->x);
+  printf("y: %x\n",         block->y);
+  printf("width: %x\n",     block->width);
+  printf("height: %x\n",    block->height);
+  printf("angle: %x\n",     block->angle);
+  printf("index: %x\n",     block->index);
+  printf("age: %x\n\n",     block->age);
+  return;
+}
+
+int _write(int file, char *ptr, int len)
+{
+  (void)file;
+  for (int i = 0; i < len; i++){
+    if (ptr[i] == '\n'){
+      XMC_UART_CH_Transmit(CYBSP_DEBUG_UART_HW, '\r');
+    }
+    XMC_UART_CH_Transmit(CYBSP_DEBUG_UART_HW, ptr[i]);
+  }
+  return len;
+}
+
+      /* [] END OF FILE */
