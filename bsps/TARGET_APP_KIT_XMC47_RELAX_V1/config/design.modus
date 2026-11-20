@@ -403,11 +403,11 @@
                         <Param id="ReceiveBufferErrorEvent" value="false"/>
                         <Param id="ReceiveBufferErrorEventSRSel" value="0"/>
                         <Param id="ReceiverFrameFinishedEvent" value="false"/>
-                        <Param id="ReceiverInterrupt" value="false"/>
+                        <Param id="ReceiverInterrupt" value="true"/>
                         <Param id="ReceiverInterruptSRSel" value="0"/>
                         <Param id="ReceiverNoiseDetectionEvent" value="false"/>
                         <Param id="ReceiverStartInterrupt" value="false"/>
-                        <Param id="RxFIFOPointer" value="0"/>
+                        <Param id="RxFIFOPointer" value="16"/>
                         <Param id="RxFIFOSize" value="XMC_USIC_CH_FIFO_DISABLED"/>
                         <Param id="SamplePoint" value="8"/>
                         <Param id="ShowSystemRelatedConnections" value="false"/>
@@ -426,7 +426,7 @@
                         <Param id="TransmitShiftInterrupt" value="false"/>
                         <Param id="TransmitShiftInterruptSRSel" value="0"/>
                         <Param id="TransmitterFrameFinishedEvent" value="false"/>
-                        <Param id="TxFIFOPointer" value="2"/>
+                        <Param id="TxFIFOPointer" value="16"/>
                         <Param id="TxFIFOSize" value="XMC_USIC_CH_FIFO_DISABLED"/>
                         <Param id="configuration" value="auto"/>
                         <Param id="inFlash" value="true"/>

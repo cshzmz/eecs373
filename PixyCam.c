@@ -1,32 +1,17 @@
 #include "PixyCam.h"
 
-
 static uint8_t PC_Block[sizeof(PC_OBJ_BLK)];
 
-void UART_Write(XMC_USIC_CH_t* channel, const uint8_t* buffer, const uint32_t length)
+// needs error handling
+void PC_Get_Blocks(XMC_USIC_CH_t* channel, uint8_t sigmap, PC_OBJ_BLK* block)
 {
-  for(uint32_t i = 0; i < length; ++i)
-  {XMC_UART_CH_Transmit(channel, buffer[i]);}
-  return;
-}
+  PC_Request_Block(channel, sigmap);
 
-void UART_Read(XMC_USIC_CH_t* channel, volatile uint8_t* buffer, const uint32_t length)
-{
-  for(uint32_t i = 0; i < length; ++i)
-  {buffer[i] = XMC_UART_CH_GetReceivedData(channel);}
-  return;
-}
+  PC_RX(channel);
 
-void PC_sync(XMC_USIC_CH_t* channel)
-{
-  volatile uint16_t sync = 0;
-  volatile uint8_t data = 0;
-  while(1)
-  {
-    UART_Read(channel, &data, 1);
-    sync = ((uint16_t)data << 8) | (sync >> 8);
-    if(sync == RESPONSE_SYNC) return;
-  }
+  PC_Parse_Array(PC_Block, block);
+
+  return;
 }
 
 void PC_Request_Block(XMC_USIC_CH_t* channel, uint8_t sigmap)
@@ -41,6 +26,19 @@ void PC_Request_Block(XMC_USIC_CH_t* channel, uint8_t sigmap)
   UART_Write(channel, packet, sizeof(packet));
   return; 
 }
+
+void PC_sync(XMC_USIC_CH_t* channel)
+{
+  volatile uint16_t sync = 0;
+  volatile uint8_t data = 0;
+  while(1)
+  {
+    UART_Read(channel, &data, 1);
+    sync = ((uint16_t)data << 8) | (sync >> 8);
+    if(sync == RESPONSE_SYNC) return;
+  }
+}
+
 
 // not checking checksum yet
 // returns type of packet and its length
@@ -70,17 +68,5 @@ void PC_Parse_Array(const uint8_t* arr, PC_OBJ_BLK* block)
   block->angle =      ((uint16_t)arr[11] << 8) | arr[10];
   block->index =      arr[12];
   block->age =        arr[13];
-  return;
-}
-
-// needs error handling
-void PC_Get_Blocks(XMC_USIC_CH_t* channel, uint8_t sigmap, PC_OBJ_BLK* block)
-{
-  PC_Request_Block(channel, sigmap);
-
-  PC_RX(channel);
-
-  PC_Parse_Array(PC_Block, block);
-
   return;
 }

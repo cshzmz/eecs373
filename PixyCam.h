@@ -1,12 +1,7 @@
 #include "cybsp.h"
-
 #include "stdint.h"
 #include "stdio.h"
 
-
-#define TX_BUF_INDIC_FLAG      XMC_UART_CH_STATUS_FLAG_TRANSMIT_BUFFER_INDICATION
-#define RECEIVE_INDIC_FLAG     XMC_UART_CH_STATUS_FLAG_RECEIVE_INDICATION
-#define ALT_RECEIVE_INDIC_FLAG XMC_UART_CH_STATUS_FLAG_ALTERNATIVE_RECEIVE_INDICATION
 
 /*: Sync Types :*/
 #define REQUEST_SYNC            0xC1AE
@@ -58,16 +53,12 @@ typedef struct pixy_cam_request_block
 } PC_RQ_BLK;
 
 
-void UART_Write(XMC_USIC_CH_t* channel, const uint8_t* buffer, const uint32_t length);
-
-void UART_Read(XMC_USIC_CH_t* channel, volatile uint8_t* buffer, const uint32_t length);
-
-void PC_sync(XMC_USIC_CH_t* channel);
+void PC_Get_Blocks(XMC_USIC_CH_t* channel, uint8_t sigmap, PC_OBJ_BLK* block);
 
 void PC_Request_Block(XMC_USIC_CH_t* channel, uint8_t sigmap);
+
+void PC_sync(XMC_USIC_CH_t* channel);
 
 void PC_RX(XMC_USIC_CH_t* channel);
 
 void PC_Parse_Array(const uint8_t* arr, PC_OBJ_BLK* block);
-
-void PC_Get_Blocks(XMC_USIC_CH_t* channel, uint8_t sigmap, PC_OBJ_BLK* block);

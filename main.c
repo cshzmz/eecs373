@@ -42,10 +42,15 @@
 
 #include "PixyCam.h"
 
+#define PC_UART_CH XMC_USIC1_CH0
+  // XMC_USIC_CH_t* const PC_UART_CH = XMC_USIC1_CH0;
+
 //serial monitor debugging
 // #include "print.h"
 #include "stdio.h"
 #include "stdlib.h"
+
+
 
 int _write(int file, char *ptr, int len);
 void print_block(PC_OBJ_BLK* block);
@@ -61,16 +66,14 @@ int main(void){
         CY_ASSERT(0);
     }
 
-
     for (;;)
     {
-
+      test_pixy_cam();
     }
 }
 
 void test_pixy_cam()
 {
-  XMC_USIC_CH_t* const PC_UART_CH = XMC_USIC1_CH0;
   XMC_UART_CH_Start(PC_UART_CH);
   PC_OBJ_BLK block;
   uint8_t buf[sizeof(PC_OBJ_BLK)];
