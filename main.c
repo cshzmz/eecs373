@@ -39,82 +39,80 @@
 
 #include "cybsp.h"
 #include "cy_utils.h"
+#include "stdint.h"
 
+// custom headers
 #include "PixyCam.h"
-
-#define PC_UART_CH XMC_USIC1_CH0
-  // XMC_USIC_CH_t* const PC_UART_CH = XMC_USIC1_CH0;
+#include "UART.h"
 
 //serial monitor debugging
 // #include "print.h"
 #include "stdio.h"
 #include "stdlib.h"
 
-
-
-int _write(int file, char *ptr, int len);
-void print_block(PC_OBJ_BLK* block);
+extern int _write(int file, char *ptr, int len);
 void test_pixy_cam();
+void test_xbee();
 
-int main(void){
-    cy_rslt_t result;
+volatile uint8_t BLOCK_PENDING;
+volatile uint8_t REQUEST_SENT;
 
-    /* Initialize the device and board peripherals */
-    result = cybsp_init();
-    if (result != CY_RSLT_SUCCESS)
-    {
-        CY_ASSERT(0);
-    }
-
-    for (;;)
-    {
-      test_pixy_cam();
-    }
-}
-
-void test_pixy_cam()
+void USIC1_0_IRQHandler(void)
 {
-  XMC_UART_CH_Start(PC_UART_CH);
-  PC_OBJ_BLK block;
-  uint8_t buf[sizeof(PC_OBJ_BLK)];
-
-  while(1){
-    PC_Request_Block(PC_UART_CH, 0xFF);
-    PC_sync(PC_UART_CH);
-    for(int i = 0; i < sizeof(PC_OBJ_BLK); ++i)
-    {
-      buf[i] = XMC_UART_CH_GetReceivedData(PC_UART_CH);
-      printf("byte: %x\n", buf[i]);
-    }
-    printf("\n");
-    PC_Parse_Array(buf, &block);
-    print_block(&block);
-  }
-}
-
-void print_block(PC_OBJ_BLK* block)
-{
-  printf("signature: %x\n", block->signature);
-  printf("x: %x\n",         block->x);
-  printf("y: %x\n",         block->y);
-  printf("width: %x\n",     block->width);
-  printf("height: %x\n",    block->height);
-  printf("angle: %x\n",     block->angle);
-  printf("index: %x\n",     block->index);
-  printf("age: %x\n\n",     block->age);
+  REQUEST_SENT = 0;
+  BLOCK_PENDING = 1;
+  uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
+  XMC_USIC_CH_RXFIFO_ClearEvent(PC_UART_CH, flag);
   return;
 }
 
-int _write(int file, char *ptr, int len)
-{
-  (void)file;
-  for (int i = 0; i < len; i++){
-    if (ptr[i] == '\n'){
-      XMC_UART_CH_Transmit(CYBSP_DEBUG_UART_HW, '\r');
-    }
-    XMC_UART_CH_Transmit(CYBSP_DEBUG_UART_HW, ptr[i]);
+int main(void){
+  cy_rslt_t result;
+
+  /* Initialize the device and board peripherals */
+  result = cybsp_init();
+  if (result != CY_RSLT_SUCCESS)
+  {
+      CY_ASSERT(0);
   }
-  return len;
+
+  NVIC_SetPriority(USIC1_0_IRQn, NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 63U, 0U));
+  NVIC_EnableIRQ(USIC1_0_IRQn);
+  XMC_USIC_CH_RXFIFO_Flush(PC_UART_CH);
+  
+
+  BLOCK_PENDING = 0;
+  REQUEST_SENT = 0;
+
+  for (;;)
+  {
+    test_pixy_cam();
+    test_xbee();
+  }
+}
+
+void test_xbee();
+
+void test_pixy_cam()
+{
+  // test_pixy_cam();
+  if(BLOCK_PENDING)
+  {
+    BLOCK_PENDING = 0;
+    PC_PH header;
+    PC_OBJ_BLK block;
+    int ret = PC_GetBlock(&header, &block);
+    if     (ret == 0){print_header(&header); print_block(&block);}
+    else if(ret == 1){printf("checksums not matching\n");}
+    else if(ret == 2){printf("empty block\n");}
+    else if(ret == 3){printf("not in sync\n");}
+  }
+  else if(!BLOCK_PENDING && !REQUEST_SENT)
+  {
+    REQUEST_SENT = 1;
+    XMC_USIC_CH_RXFIFO_Flush(PC_UART_CH);
+    PC_Request_Block(REQUEST_TYPE_BLOCKS, RQ_PAYLOAD_LEN_BLOCKS, SIGMAP(0), 0x01);
+  }
 }
 
       /* [] END OF FILE */

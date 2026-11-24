@@ -1,12 +1,13 @@
 {
     "folders": [
-
-		{
-			"path": "."
-		},
-		{
-			"path": "../mtb_shared"
-		}
+      {
+        "name": "AutonomousVehicle",
+        "path": "."
+      },
+      {
+        "name": "mtb_shared",
+        "path": "../mtb_shared"
+      }
     ],
     "settings": {
         //mtb//  If this project will be shared with multiple users, the

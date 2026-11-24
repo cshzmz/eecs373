@@ -5,18 +5,17 @@ void UART_Read(XMC_USIC_CH_t* channel, volatile uint8_t* buffer, const uint32_t 
 {
   for(uint32_t i = 0; i < length; ++i)
   {
-    // check shift register
-    uint32_t RX_Flag = XMC_UART_CH_GetReceivedData(channel);
+    uint32_t ready = UART_RX_INDN_F | UART_ALT_RX_IND_F;
+
+
+    // wait while flags do not match
+    while(!(XMC_UART_CH_GetStatusFlag(channel)&ready)){}
     
-    // if receive flag is 0, wait
-    while(!(RX_Flag & XMC_UART_CH_STATUS_FLAG_RECEIVE_INDICATION))
-    {RX_Flag = XMC_UART_CH_GetReceivedData(channel);}
-    
-    // when receive flag is 1, get data
+    // when flags match, get data
     buffer[i] = XMC_UART_CH_GetReceivedData(channel);
-    
+
     // clear receive flag
-    XMC_UART_CH_ClearStatusFlag(channel, XMC_UART_CH_STATUS_FLAG_RECEIVE_INDICATION);
+    XMC_UART_CH_ClearStatusFlag(channel, ready);
   }
   return;
 }
