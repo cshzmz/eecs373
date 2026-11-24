@@ -40,21 +40,28 @@
 #include "cybsp.h"
 #include "cy_utils.h"
 #include "stdint.h"
+#include "stdio.h"
+#include "stdlib.h"
+#include "stdbool.h"
 
 // custom headers
 #include "PixyCam.h"
 #include "UART.h"
+#include "speed_and_direction.h"
 
-//serial monitor debugging
-// #include "print.h"
-#include "stdio.h"
-#include "stdlib.h"
 
 extern int _write(int file, char *ptr, int len);
 void test_pixy_cam();
 void test_xbee();
+void test_motors(void);
+void transmit_message(XMC_USIC_CH_t *const channel, uint16_t message);
 
-void USIC1_0_IRQHandler(void){PC_RxHandler();}
+
+
+void USIC1_0_IRQHandler(void)
+{
+  PC_RxHandler();
+}
 
 int main(void){
   cy_rslt_t result;
@@ -70,13 +77,54 @@ int main(void){
 
   for (;;)
   {
+    XMC_Delay(250);
+    test_motors();
     test_pixy_cam();
-    // test_xbee();
+  }
+}
+
+void test_motors(void)
+{
+
+  bool counting_up = true;
+  int16_t new_speed = 0;
+  set_speed_left(0);
+  set_speed_right(0);
+
+  for (;;)
+  {
+
+    if (counting_up) {
+      ++new_speed;
+      if (new_speed == 100)
+      {
+        counting_up = false;
+      }
+    } else {
+      --new_speed;
+      if (new_speed == -100) {
+          counting_up = true;
+      }
+    }
+    set_speed_left(new_speed);
+    set_speed_right(new_speed);
+
+    printf("Speed:%d\n", new_speed);
+    XMC_Delay(30);
   }
 }
 
 void test_xbee()
 {
+  XMC_Delay(1000);
+  transmit_message(XMC_UART1_CH1,1);
+  XMC_Delay(100);
+  transmit_message(XMC_UART1_CH1,2);
+  XMC_Delay(100);
+  transmit_message(XMC_UART1_CH1,3);
+  XMC_Delay(100);
+  transmit_message(XMC_UART1_CH1,4);
+  XMC_Delay(100);
   return;
 }
 
@@ -103,5 +151,11 @@ void test_pixy_cam(void)
       break;
   }
 }
+
+void transmit_message(XMC_USIC_CH_t *const channel, uint16_t message)
+{
+  XMC_UART_CH_Transmit(channel, message);
+}
+
 
       /* [] END OF FILE */
