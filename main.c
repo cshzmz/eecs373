@@ -54,17 +54,7 @@ extern int _write(int file, char *ptr, int len);
 void test_pixy_cam();
 void test_xbee();
 
-volatile uint8_t BLOCK_PENDING;
-volatile uint8_t REQUEST_SENT;
-
-void USIC1_0_IRQHandler(void)
-{
-  REQUEST_SENT = 0;
-  BLOCK_PENDING = 1;
-  uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
-  XMC_USIC_CH_RXFIFO_ClearEvent(PC_UART_CH, flag);
-  return;
-}
+void USIC1_0_IRQHandler(void){PC_RxHandler();}
 
 int main(void){
   cy_rslt_t result;
@@ -76,42 +66,41 @@ int main(void){
       CY_ASSERT(0);
   }
 
-  NVIC_SetPriority(USIC1_0_IRQn, NVIC_EncodePriority(NVIC_GetPriorityGrouping(), 63U, 0U));
-  NVIC_EnableIRQ(USIC1_0_IRQn);
-  XMC_USIC_CH_RXFIFO_Flush(PC_UART_CH);
-  
-
-  BLOCK_PENDING = 0;
-  REQUEST_SENT = 0;
+  PC_Init();
 
   for (;;)
   {
     test_pixy_cam();
-    test_xbee();
+    // test_xbee();
   }
 }
 
-void test_xbee();
-
-void test_pixy_cam()
+void test_xbee()
 {
-  // test_pixy_cam();
-  if(BLOCK_PENDING)
+  return;
+}
+
+void test_pixy_cam(void)
+{
+  switch(PC_Poll())
   {
-    BLOCK_PENDING = 0;
-    PC_PH header;
-    PC_OBJ_BLK block;
-    int ret = PC_GetBlock(&header, &block);
-    if     (ret == 0){print_header(&header); print_block(&block);}
-    else if(ret == 1){printf("checksums not matching\n");}
-    else if(ret == 2){printf("empty block\n");}
-    else if(ret == 3){printf("not in sync\n");}
-  }
-  else if(!BLOCK_PENDING && !REQUEST_SENT)
-  {
-    REQUEST_SENT = 1;
-    XMC_USIC_CH_RXFIFO_Flush(PC_UART_CH);
-    PC_Request_Block(REQUEST_TYPE_BLOCKS, RQ_PAYLOAD_LEN_BLOCKS, SIGMAP(0), 0x01);
+    case PC_STATUS_READY:
+    {
+      PC_PH header; PC_OBJ_BLK block;
+      uint8_t ret = PC_GetBlock(&header, &block);
+      if     (ret == PC_OK)           {print_header(&header); print_block(&block);}
+      else if(ret == PC_ERR_CHECKSUM) {printf("checksums not matching\n");}
+      else if(ret == PC_EMPTY)        {printf("empty block\n");}
+      else if(ret == PC_ERR_SYNC)     {printf("not in sync\n");}
+      else if(ret == PC_ERR_TIMEOUT)  {printf("no response\n");}
+      else if(ret == PC_ERR_PIXY)     {printf("pixy error (busy?)\n");}
+      break;
+    }
+    case PC_STATUS_IDLE:
+      PC_Request_Block(REQUEST_TYPE_BLOCKS, RQ_PAYLOAD_LEN_BLOCKS, SIGMAP(0), 0x01);
+      break;
+    default:
+      break;
   }
 }
 
