@@ -89,3 +89,16 @@
 43	61	1795486602156964671	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	5270823079974166
 1	43	1795486697567202054	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/main.o	274ca71705a1bfb7
 43	60	1795486697607203017	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	5270823079974166
+10	112	1795488319537194657	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/speed_and_direction.o	9b4d28049ecf393d
+9	114	1795488319537194657	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/main.o	274ca71705a1bfb7
+115	162	1795488319641169197	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	4b8e477ae530a9c4
+1	57	1795489887817300754	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/main.o	274ca71705a1bfb7
+57	82	1795489887873302061	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	4b8e477ae530a9c4
+1	49	1795500173277628420	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/main.o	274ca71705a1bfb7
+1	60	1795500173277628420	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/PixyCam.o	3e1d4fae55752b82
+60	79	1795500173337629707	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	4b8e477ae530a9c4
+2	46	1795500187609936905	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/main.o	274ca71705a1bfb7
+46	64	1795500187653937855	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	4b8e477ae530a9c4
+2	47	1795503023728454131	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/motors.o	443663d9bfeca33a
+2	47	1795503152471447972	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/main.o	274ca71705a1bfb7
+47	85	1795503152515449029	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	80eadc0c8d3414a

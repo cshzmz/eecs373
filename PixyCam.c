@@ -142,7 +142,10 @@ void PC_Init(void)
   CoreDebug->DEMCR |= CoreDebug_DEMCR_TRCENA_Msk;
   DWT->CYCCNT = 0;
   DWT->CTRL |= DWT_CTRL_CYCCNTENA_Msk;
- 
+  XMC_USIC_CH_RXFIFO_Flush(PC_UART_CH);
+  uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
+  XMC_USIC_CH_RXFIFO_ClearEvent(PC_UART_CH, flag);
+  rx_state = RX_IDLE;
 
 }
  
