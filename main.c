@@ -57,7 +57,10 @@ extern int _write(int file, char *ptr, int len);
 void USIC1_0_IRQHandler(void)
 {
   PC_RxHandler();
+  return;
 }
+
+
 
 int main(void){
   cy_rslt_t result;
@@ -73,8 +76,6 @@ int main(void){
 
   for (;;)
   {
-    XMC_Delay(250);
-    move((uint16_t)99);
-    
+    test_xbee();
   }
 }

@@ -36,15 +36,11 @@ void test_motors(void)
 
 void test_xbee()
 {
-  XMC_Delay(1000);
-  XMC_UART_CH_Transmit(XMC_UART1_CH1,1);
-  XMC_Delay(100);
-  XMC_UART_CH_Transmit(XMC_UART1_CH1,2);
-  XMC_Delay(100);
-  XMC_UART_CH_Transmit(XMC_UART1_CH1,3);
-  XMC_Delay(100);
-  XMC_UART_CH_Transmit(XMC_UART1_CH1,4);
-  XMC_Delay(100);
+  for(int i = 0; i < 128; ++i)
+  {
+    XMC_UART_CH_Transmit(XMC_UART1_CH1, (uint16_t)i);
+    XMC_Delay(1000);
+  }
   return;
 }
 
@@ -54,7 +50,8 @@ void test_pixy_cam(void)
   {
     case PC_STATUS_READY:
     {
-      PC_PH header; PC_OBJ_BLK block;
+      PC_PH header;
+      PC_OBJ_BLK block;
       uint8_t ret = PC_GetBlock(&header, &block);
       if     (ret == PC_OK)           {print_header(&header); print_block(&block);}
       else if(ret == PC_ERR_CHECKSUM) {printf("checksums not matching\n");}

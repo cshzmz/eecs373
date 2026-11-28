@@ -10,8 +10,8 @@
 #define PC_IRQ_NUM              USIC1_0_IRQn
  
 #define REQUEST_SYNC            0xC1AE
-#define RESPONSE_SYNC           0xC1AF
 #define RESPONSE_SYNC_NO_CS     0xC1AE
+#define RESPONSE_SYNC           0xC1AF
  
 #define REQUEST_TYPE_BLOCKS     0x20
 #define RESPONSE_TYPE_BLOCKS    0x21
@@ -20,10 +20,10 @@
 #define PAYLOAD_LEN_BLOCKS      14
 #define RQ_PAYLOAD_LEN_BLOCKS   2
  
-#define PC_MAX_BLOCKS           4
+#define PC_MAX_BLOCKS           1
 #define PC_TIMEOUT_MS           100
  
-/* bit 0 = signature 1 ... bit 6 = signature 7, bit 7 = color codes */
+/* bit 0 = sig1 ... bit 6 = sig7, bit 7 = color codes */
 #define SIGMAP(x)               ((uint8_t)(0x1U << (x)))
 #define SIGMAP_ALL              0xFF
  
@@ -48,7 +48,7 @@ typedef struct pixy_cam_packet_header
   uint8_t length;
   uint16_t checksum;
 } PC_PH;
- 
+
 typedef struct pixy_cam_object_block
 {
   uint16_t signature;
@@ -61,13 +61,16 @@ typedef struct pixy_cam_object_block
   uint8_t  age;
 } PC_OBJ_BLK;
  
+
 void PC_Init(void);
 
-void PC_RxHandler(void);
-
+//clears FIFO buffer & RX flag, sets up watchdog, and sends request to PC
 void PC_Request_Block(uint8_t type, uint8_t length, uint8_t sigmap, uint8_t max_blocks);
 
 uint8_t PC_Poll(void);
+
+//clears event flag, a empties FIFO buffer, 
+void PC_RxHandler(void);
 
 uint8_t PC_GetBlock(PC_PH* header, PC_OBJ_BLK* block);
 
