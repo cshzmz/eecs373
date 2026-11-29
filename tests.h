@@ -3,6 +3,11 @@
 
 #include "PixyCam.h"
 
+void test_lidar()
+{
+  
+}
+
 void test_motors(void)
 {
 
