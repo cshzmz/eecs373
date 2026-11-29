@@ -678,7 +678,7 @@
                         <Param id="ReceiverNoiseDetectionEvent" value="false"/>
                         <Param id="ReceiverStartInterrupt" value="false"/>
                         <Param id="RxFIFOLimit" value="5"/>
-                        <Param id="RxFIFOPointer" value="32"/>
+                        <Param id="RxFIFOPointer" value="0"/>
                         <Param id="RxFIFOSize" value="XMC_USIC_CH_FIFO_SIZE_32WORDS"/>
                         <Param id="SamplePoint" value="8"/>
                         <Param id="ShowSystemRelatedConnections" value="false"/>
@@ -708,7 +708,7 @@
                     <Parameters>
                         <Param id="AlternativeInterrupt" value="false"/>
                         <Param id="AlternativeInterruptSRSel" value="0"/>
-                        <Param id="BaudRate" value="19200"/>
+                        <Param id="BaudRate" value="9600"/>
                         <Param id="BaudRateGeneratorClockSrc" value="XMC_USIC_CH_BRG_CLOCK_SOURCE_DIVIDER"/>
                         <Param id="ClockDividerMode" value="XMC_USIC_CH_BRG_CLOCK_DIVIDER_MODE_FRACTIONAL"/>
                         <Param id="CollisionDetectionEvent" value="false"/>
@@ -732,12 +732,13 @@
                         <Param id="ReceiverInterruptSRSel" value="0"/>
                         <Param id="ReceiverNoiseDetectionEvent" value="false"/>
                         <Param id="ReceiverStartInterrupt" value="false"/>
-                        <Param id="RxFIFOPointer" value="0"/>
-                        <Param id="RxFIFOSize" value="XMC_USIC_CH_FIFO_DISABLED"/>
+                        <Param id="RxFIFOLimit" value="0"/>
+                        <Param id="RxFIFOPointer" value="32"/>
+                        <Param id="RxFIFOSize" value="XMC_USIC_CH_FIFO_SIZE_2WORDS"/>
                         <Param id="SamplePoint" value="8"/>
                         <Param id="ShowSystemRelatedConnections" value="false"/>
-                        <Param id="StandardReceiveBufferEvent" value="false"/>
-                        <Param id="StandardReceiveBufferEventSRSel" value="0"/>
+                        <Param id="StandardReceiveBufferEvent" value="true"/>
+                        <Param id="StandardReceiveBufferEventSRSel" value="1"/>
                         <Param id="StandardTransmitBufferEvent" value="false"/>
                         <Param id="StandardTransmitBufferEventSRSel" value="0"/>
                         <Param id="StartAfterInit" value="true"/>
