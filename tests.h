@@ -39,7 +39,7 @@ void test_xbee()
   for(int i = 0; i < 128; ++i)
   {
     XMC_UART_CH_Transmit(XMC_UART1_CH1, (uint16_t)i);
-    XMC_Delay(1000);
+    // XMC_Delay(1000);
   }
   return;
 }

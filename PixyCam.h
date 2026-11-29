@@ -60,7 +60,6 @@ typedef struct pixy_cam_object_block
   uint8_t  index;
   uint8_t  age;
 } PC_OBJ_BLK;
- 
 
 void PC_Init(void);
 

@@ -50,9 +50,24 @@
 #include "motors.h"
 #include "tests.h"
 
+#define XBEE_UART_CH XMC_USIC1_CH1
 
 extern int _write(int file, char *ptr, int len);
+void init_XBee_IRQ(void);
 
+
+typedef enum
+{
+  IDLE,
+  AUTOMATIC,
+  MANUAL
+} vehicle_state_t;
+
+
+
+volatile uint8_t command = 0;
+vehicle_state_t state = IDLE;
+int16_t speed = 0;
 
 void USIC1_0_IRQHandler(void)
 {
@@ -60,7 +75,35 @@ void USIC1_0_IRQHandler(void)
   return;
 }
 
+void USIC1_1_IRQHandler(void)
+{
+  uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
+  XMC_USIC_CH_RXFIFO_ClearEvent(XBEE_UART_CH, flag);
 
+  while(!XMC_USIC_CH_RXFIFO_IsEmpty(XBEE_UART_CH))
+  {
+    command = XMC_USIC_CH_RXFIFO_GetData(XBEE_UART_CH);
+    // printf("command: %d\n", command);
+  }
+  
+  if(command == 'e')
+  {
+    state = MANUAL;
+    printf("state: manual\n");
+  }
+  else if(command == 'q')
+  {
+    state = IDLE;
+    move(0);
+    printf("state: idle\n");
+  }
+  else if(command == 'f')
+  {
+    state = AUTOMATIC;
+    printf("state: auto\n");
+  }
+
+}
 
 int main(void){
   cy_rslt_t result;
@@ -73,9 +116,42 @@ int main(void){
   }
 
   PC_Init();
+  init_XBee_IRQ();  
 
   for (;;)
   {
-    test_xbee();
+    if(state == MANUAL)
+    {
+      if(command == 'a')
+      {
+        set_speed_left(-40);
+        set_speed_right(80);
+        printf("turning left\n");
+      }
+      else if(command == 'd')
+      {
+        set_speed_left(80);
+        set_speed_right(-40);
+        printf("turning right\n");
+      }
+      else if(command == 'w')
+      {
+        move(50);
+        printf("moving forward: %d\n", speed);
+      }
+      else if(command == 's')
+      {
+        move(-50);
+        printf("moving back: %d\n", speed);
+      }
+    }
   }
+}
+
+void init_XBee_IRQ(void)
+{
+  XMC_USIC_CH_RXFIFO_SetInterruptNodePointer(XBEE_UART_CH, XMC_USIC_CH_RXFIFO_INTERRUPT_NODE_POINTER_STANDARD, 1U);
+  XMC_USIC_CH_RXFIFO_EnableEvent(XBEE_UART_CH, XMC_USIC_CH_RXFIFO_EVENT_CONF_STANDARD);
+  NVIC_SetPriority(USIC1_1_IRQn, 63U);
+  NVIC_EnableIRQ(USIC1_1_IRQn);
 }

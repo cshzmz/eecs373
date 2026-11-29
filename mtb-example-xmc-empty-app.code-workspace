@@ -30,7 +30,8 @@
         "clangd.arguments": [
           "--compile-commands-dir=${workspaceFolder}/build"
         ],
-        "cortex-debug.variableUseNaturalFormat": false
+        "cortex-debug.variableUseNaturalFormat": false,
+        "stm32cube-ide-clangd.path": "cube"
     },
     "extensions": {
         "recommendations": [ "marus25.cortex-debug", "infineonag.modustoolbox-for-vscode", "dan-c-underwood.arm" ]
