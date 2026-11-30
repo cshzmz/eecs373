@@ -5,6 +5,7 @@
 
 #include "stdint.h"
 
+#include "UART.h"
 
 #define RQ_START_FLAG 0xa5
 
@@ -21,6 +22,17 @@
 #define RQ_SCAN       0x20
 #define RQ_EXP_SCAN   0x82
 #define RQ_FORCE_SCAN 0x21
+
+// info request returned this:
+// 0xa55a
+// 14000000
+// 04
+
+// 18
+// 1d
+// 01
+// 07
+// <- baa9edf9c7e29bcea7e39ef22a7a4304
 #define RQ_INFO       0x50
 #define RQ_HEALTH     0x52
 #define RQ_SAMPLERATE 0x59

@@ -48,12 +48,13 @@
 #include "PixyCam.h"
 #include "UART.h"
 #include "motors.h"
+#include "LIDAR.h"
 #include "tests.h"
 
-#define XBEE_UART_CH XMC_USIC1_CH1
+#define LIDAR_UART_CH XMC_USIC0_CH1
+#define XBEE_UART_CH  XMC_USIC1_CH1
 
 extern int _write(int file, char *ptr, int len);
-void init_XBee_IRQ(void);
 
 
 typedef enum
@@ -64,10 +65,24 @@ typedef enum
 } vehicle_state_t;
 
 
-
 volatile uint8_t command = 0;
 vehicle_state_t state = IDLE;
 int16_t speed = 0;
+volatile uint8_t lidar_buf[8];
+
+void USIC0_1_IRQHandler(void)
+{
+  uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
+  XMC_USIC_CH_RXFIFO_ClearEvent(LIDAR_UART_CH, flag);
+  uint8_t i = 0;
+
+  while(!XMC_USIC_CH_RXFIFO_IsEmpty(LIDAR_UART_CH))
+  {
+    lidar_buf[i] = XMC_USIC_CH_RXFIFO_GetData(LIDAR_UART_CH);
+    ++i;
+  }
+  return;
+}
 
 void USIC1_0_IRQHandler(void)
 {
@@ -115,12 +130,21 @@ int main(void){
     CY_ASSERT(0);
   }
 
-  PC_Init();
-  init_XBee_IRQ();  
+  PC_Init(); 
+
+  // enable all IRQ
+  // xbee isr works when this is here, idfk
+  NVIC_EnableIRQ(USIC0_1_IRQn);
+  NVIC_EnableIRQ(USIC1_0_IRQn);
+  NVIC_EnableIRQ(USIC1_1_IRQn);
 
   for (;;)
   {
-    if(state == MANUAL)
+    if(state == AUTOMATIC)
+    {
+      test_pixy_cam();
+    }
+    else if(state == MANUAL)
     {
       if(command == 'a')
       {
@@ -146,12 +170,4 @@ int main(void){
       }
     }
   }
-}
-
-void init_XBee_IRQ(void)
-{
-  XMC_USIC_CH_RXFIFO_SetInterruptNodePointer(XBEE_UART_CH, XMC_USIC_CH_RXFIFO_INTERRUPT_NODE_POINTER_STANDARD, 1U);
-  XMC_USIC_CH_RXFIFO_EnableEvent(XBEE_UART_CH, XMC_USIC_CH_RXFIFO_EVENT_CONF_STANDARD);
-  NVIC_SetPriority(USIC1_1_IRQn, 63U);
-  NVIC_EnableIRQ(USIC1_1_IRQn);
 }
