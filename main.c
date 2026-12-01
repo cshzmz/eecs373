@@ -52,7 +52,7 @@
 #include "tests.h"
 
 #define LIDAR_UART_CH XMC_USIC0_CH1
-#define XBEE_UART_CH  XMC_USIC1_CH1
+#define XBEE_UART_CH  XMC_USIC1_CH0
 
 extern int _write(int file, char *ptr, int len);
 
@@ -70,6 +70,7 @@ vehicle_state_t state = IDLE;
 int16_t speed = 0;
 volatile uint8_t lidar_buf[8];
 
+// lidear isr
 void USIC0_1_IRQHandler(void)
 {
   uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
@@ -84,13 +85,8 @@ void USIC0_1_IRQHandler(void)
   return;
 }
 
+// xbee isr
 void USIC1_0_IRQHandler(void)
-{
-  PC_RxHandler();
-  return;
-}
-
-void USIC1_1_IRQHandler(void)
 {
   uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
   XMC_USIC_CH_RXFIFO_ClearEvent(XBEE_UART_CH, flag);
@@ -120,6 +116,14 @@ void USIC1_1_IRQHandler(void)
 
 }
 
+// pixy isr
+void USIC2_0_IRQHandler(void)
+{
+  PC_RxHandler();
+  return;
+}
+
+
 int main(void){
   cy_rslt_t result;
 
@@ -130,16 +134,18 @@ int main(void){
     CY_ASSERT(0);
   }
 
-  PC_Init(); 
+  PC_Init();
+
 
   // enable all IRQ
   // xbee isr works when this is here, idfk
   NVIC_EnableIRQ(USIC0_1_IRQn);
   NVIC_EnableIRQ(USIC1_0_IRQn);
-  NVIC_EnableIRQ(USIC1_1_IRQn);
+  NVIC_EnableIRQ(USIC2_0_IRQn);
 
   for (;;)
   {
+    // test_pixy_cam();
     if(state == AUTOMATIC)
     {
       test_pixy_cam();

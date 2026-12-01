@@ -6,8 +6,8 @@
 #include "cybsp.h"
 #include "xmc_uart.h"
  
-#define PC_UART_CH              XMC_USIC1_CH0
-#define PC_IRQ_NUM              USIC1_0_IRQn
+#define PC_UART_CH              XMC_USIC2_CH0
+#define PC_IRQ_NUM              USIC2_0_IRQn
  
 #define REQUEST_SYNC            0xC1AE
 #define RESPONSE_SYNC_NO_CS     0xC1AE

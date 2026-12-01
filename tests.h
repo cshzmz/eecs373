@@ -59,11 +59,11 @@ void test_pixy_cam(void)
       PC_OBJ_BLK block;
       uint8_t ret = PC_GetBlock(&header, &block);
       if     (ret == PC_OK)           {print_header(&header); print_block(&block);}
-      // else if(ret == PC_ERR_CHECKSUM) {printf("checksums not matching\n");}
-      // else if(ret == PC_EMPTY)        {printf("empty block\n");}
-      // else if(ret == PC_ERR_SYNC)     {printf("not in sync\n");}
-      // else if(ret == PC_ERR_TIMEOUT)  {printf("no response\n");}
-      // else if(ret == PC_ERR_PIXY)     {printf("pixy error (busy?)\n");}
+      else if(ret == PC_ERR_CHECKSUM) {printf("checksums not matching\n");}
+      else if(ret == PC_EMPTY)        {printf("empty block\n");}
+      else if(ret == PC_ERR_SYNC)     {printf("not in sync\n");}
+      else if(ret == PC_ERR_TIMEOUT)  {printf("no response\n");}
+      else if(ret == PC_ERR_PIXY)     {printf("pixy error (busy?)\n");}
       break;
     }
     case PC_STATUS_IDLE:
