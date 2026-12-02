@@ -20,6 +20,9 @@ const uint8_t HBRIDGE_IN2_PIN = 12;
 const uint8_t HBRIDGE_IN3_PIN = 13;
 const uint8_t HBRIDGE_IN4_PIN = 12;
 
+static int16_t current_speed_left = 0;
+static int16_t current_speed_right = 0;
+
 
 void move(int16_t speed)
 {
@@ -27,32 +30,33 @@ void move(int16_t speed)
   set_speed_right(speed);
 }
 
-void follow_command(uint8_t command)
-{
-  switch(command)
-  {
-    case('a'): // turn left
-      set_speed_left(-40);
-      set_speed_right(80);
-      break;
-    case('s'): // go backward
-      move(-50);
-    break;
-    case('w'): // go forward
-      move(50);
-    break;
-    case('d'): // turn right
-      set_speed_left(80);
-      set_speed_right(-40);
-    break;
-    default: // default to idle
-      move(0);
-    break;
-  }
-  return;
+void increment_towards_speed(int16_t speed) {
+    printf("Current speeds: %d, %d\n", current_speed_left, current_speed_right);
+    increment_towards_speed_left(speed);
+    increment_towards_speed_right(speed);
+}
+
+
+void increment_towards_speed_left(int16_t speed) {
+    if (current_speed_left < speed) {
+        set_speed_left(++current_speed_left);
+    }
+    else if (current_speed_left > speed) {
+        set_speed_left(--current_speed_left);
+    }
+}
+
+void increment_towards_speed_right(int16_t speed) {
+    if (current_speed_right < speed) {
+        set_speed_right(++current_speed_right);
+    } else if (current_speed_right > speed) {
+        set_speed_right(--current_speed_right);
+    }
 }
 
 void set_speed_left(int16_t speed) {
+
+    current_speed_left = speed;
 
     uint16_t new_compare_reg_value = abs(((speed * 7199) / 100));
 
@@ -70,6 +74,9 @@ void set_speed_left(int16_t speed) {
 }
 
 void set_speed_right(int16_t speed) {
+
+    current_speed_right = speed;
+
     uint16_t new_compare_reg_value = abs(((speed * 7199) / 100));
 
     XMC_CCU4_SLICE_SetTimerCompareMatch(HBRIDGE_ENB_TIMER_SLICE, new_compare_reg_value);
