@@ -49,6 +49,7 @@
 #include "UART.h"
 #include "motors.h"
 #include "LIDAR.h"
+#include "pathfinding.h"
 #include "tests.h"
 
 #define LIDAR_UART_CH XMC_USIC0_CH1
@@ -148,30 +149,30 @@ int main(void){
     // test_pixy_cam();
     if(state == AUTOMATIC)
     {
-      test_pixy_cam();
+      follow_pixy();
     }
     else if(state == MANUAL)
     {
       if(command == 'a')
       {
-        set_speed_left(-40);
-        set_speed_right(80);
+        increment_towards_speed_left(-40);
+        increment_towards_speed_right(80);
         printf("turning left\n");
       }
       else if(command == 'd')
       {
-        set_speed_left(80);
-        set_speed_right(-40);
+        increment_towards_speed_left(80);
+        increment_towards_speed_right(-40);
         printf("turning right\n");
       }
       else if(command == 'w')
       {
-        move(50);
+        increment_towards_speed(50);
         printf("moving forward: %d\n", speed);
       }
       else if(command == 's')
       {
-        move(-50);
+        increment_towards_speed(-50);
         printf("moving back: %d\n", speed);
       }
     }
