@@ -27,6 +27,31 @@ void move(int16_t speed)
   set_speed_right(speed);
 }
 
+void follow_command(uint8_t command)
+{
+  switch(command)
+  {
+    case('a'): // turn left
+      set_speed_left(-40);
+      set_speed_right(80);
+      break;
+    case('s'): // go backward
+      move(-50);
+    break;
+    case('w'): // go forward
+      move(50);
+    break;
+    case('d'): // turn right
+      set_speed_left(80);
+      set_speed_right(-40);
+    break;
+    default: // default to idle
+      move(0);
+    break;
+  }
+  return;
+}
+
 void set_speed_left(int16_t speed) {
 
     uint16_t new_compare_reg_value = abs(((speed * 7199) / 100));

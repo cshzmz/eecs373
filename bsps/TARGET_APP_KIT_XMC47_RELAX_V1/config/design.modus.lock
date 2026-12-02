@@ -1,0 +1,5 @@
+HOSTNAME=carlos-prestige14evoa12m
+PID=12886
+PIPE=/tmp/hardware-config-server-pipes-carloshm/0dcbf959-a174-4050-9f91-d1eca21331fd
+LIBRARIES=/home/carloshm/Documents/school/semester7/eecs373/mtb_shared/mtb-xmclib-cat3/release-v4.7.0/props.json;/home/carloshm/.modustoolbox/global/device-db/release-v4.41.0/props.json;
+USERNAME=carloshm

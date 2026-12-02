@@ -9,6 +9,8 @@
 
 void move(int16_t speed);
 
+void follow_command(uint8_t command);
+
 //Changes speed of vehicle, takes value from -100 to 100
 void set_speed_left(int16_t speed);
 

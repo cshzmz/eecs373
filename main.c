@@ -49,6 +49,8 @@
 #include "UART.h"
 #include "motors.h"
 #include "LIDAR.h"
+#include "XBee.h"
+
 #include "tests.h"
 
 #define LIDAR_UART_CH XMC_USIC0_CH1
@@ -56,64 +58,26 @@
 
 extern int _write(int file, char *ptr, int len);
 
-
-typedef enum
-{
-  IDLE,
-  AUTOMATIC,
-  MANUAL
-} vehicle_state_t;
-
-
-volatile uint8_t command = 0;
-vehicle_state_t state = IDLE;
-int16_t speed = 0;
-volatile uint8_t lidar_buf[8];
-
 // lidear isr
 void USIC0_1_IRQHandler(void)
 {
-  uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
-  XMC_USIC_CH_RXFIFO_ClearEvent(LIDAR_UART_CH, flag);
-  uint8_t i = 0;
 
-  while(!XMC_USIC_CH_RXFIFO_IsEmpty(LIDAR_UART_CH))
-  {
-    lidar_buf[i] = XMC_USIC_CH_RXFIFO_GetData(LIDAR_UART_CH);
-    ++i;
-  }
   return;
 }
 
 // xbee isr
 void USIC1_0_IRQHandler(void)
 {
+  volatile uint8_t command;
   uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
   XMC_USIC_CH_RXFIFO_ClearEvent(XBEE_UART_CH, flag);
 
   while(!XMC_USIC_CH_RXFIFO_IsEmpty(XBEE_UART_CH))
-  {
-    command = XMC_USIC_CH_RXFIFO_GetData(XBEE_UART_CH);
-    // printf("command: %d\n", command);
-  }
-  
-  if(command == 'e')
-  {
-    state = MANUAL;
-    printf("state: manual\n");
-  }
-  else if(command == 'q')
-  {
-    state = IDLE;
-    move(0);
-    printf("state: idle\n");
-  }
-  else if(command == 'f')
-  {
-    state = AUTOMATIC;
-    printf("state: auto\n");
-  }
+  {command = XMC_USIC_CH_RXFIFO_GetData(XBEE_UART_CH);}
 
+  do_thing(command);
+
+  return;
 }
 
 // pixy isr
@@ -148,32 +112,11 @@ int main(void){
     // test_pixy_cam();
     if(state == AUTOMATIC)
     {
-      test_pixy_cam();
+      
     }
     else if(state == MANUAL)
     {
-      if(command == 'a')
-      {
-        set_speed_left(-40);
-        set_speed_right(80);
-        printf("turning left\n");
-      }
-      else if(command == 'd')
-      {
-        set_speed_left(80);
-        set_speed_right(-40);
-        printf("turning right\n");
-      }
-      else if(command == 'w')
-      {
-        move(50);
-        printf("moving forward: %d\n", speed);
-      }
-      else if(command == 's')
-      {
-        move(-50);
-        printf("moving back: %d\n", speed);
-      }
+      follow_command(command);
     }
   }
 }
