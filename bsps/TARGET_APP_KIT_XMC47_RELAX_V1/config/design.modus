@@ -108,11 +108,6 @@
                         <Alias value="CYBSP_QSPI_D2"/>
                     </Aliases>
                 </Block>
-                <Block location="ioss[0].port[4].pin[6]">
-                    <Aliases>
-                        <Alias value="CYBSP_QSPI_D1"/>
-                    </Aliases>
-                </Block>
                 <Block location="ioss[0].port[4].pin[7]">
                     <Aliases>
                         <Alias value="CYBSP_QSPI_D0"/>
@@ -128,13 +123,13 @@
                         <Alias value="CYBSP_ETH_CRS"/>
                     </Aliases>
                 </Block>
-                <Personality template="xmc_ccu4_global" version="1.0" instance="LfyeX2bE3eo">
+                <Personality template="xmc_ccu4_global" version="1.0" instance="MwxA1T6k2hI">
                     <Block location="ccu4[0]" locked="true"/>
                     <Parameters>
                         <Param id="mc_shadow_tx_function" value="XMC_CCU4_SLICE_MCMS_ACTION_TRANSFER_PR_CR"/>
                     </Parameters>
                 </Personality>
-                <Personality template="xmc_ccu4" version="2.0" instance="_1DaIA5pn_A">
+                <Personality template="xmc_ccu4" version="2.0" instance="XDK5rKbXo5c">
                     <Block location="ccu4[0].ch[0]" locked="true"/>
                     <Parameters>
                         <Param id="automatic_shadow_transfer_request_on_compare_write" value="false"/>
@@ -199,7 +194,7 @@
                         <Param id="modulation_function_mode" value="XMC_CCU4_SLICE_MODULATION_MODE_CLEAR_ST_OUT"/>
                         <Param id="one_match_event_sr" value="0"/>
                         <Param id="operation_mode" value="XMC_CCU4_SLICE_MODE_COMPARE"/>
-                        <Param id="output_passive_level" value="XMC_CCU4_SLICE_OUTPUT_PASSIVE_LEVEL_HIGH"/>
+                        <Param id="output_passive_level" value="XMC_CCU4_SLICE_OUTPUT_PASSIVE_LEVEL_LOW"/>
                         <Param id="override_trigger_function" value="XMC_CCU4_SLICE_EVENT_NONE"/>
                         <Param id="override_value_function" value="XMC_CCU4_SLICE_EVENT_NONE"/>
                         <Param id="period_match_event_sr" value="0"/>
@@ -214,11 +209,11 @@
                         <Param id="timer_clear_control" value="XMC_CCU4_SLICE_TIMER_CLEAR_MODE_NEVER"/>
                         <Param id="timer_compare_value" value="0"/>
                         <Param id="timer_initial_value" value="0"/>
-                        <Param id="timer_period_value" value="7199"/>
+                        <Param id="timer_period_value" value="0"/>
                         <Param id="trap_function" value="XMC_CCU4_SLICE_EVENT_NONE"/>
                     </Parameters>
                 </Personality>
-                <Personality template="xmc_ccu4" version="2.0" instance="ukfD_KLr5K8">
+                <Personality template="xmc_ccu4" version="2.0" instance="dNIzsUVYPqw">
                     <Block location="ccu4[0].ch[1]" locked="true"/>
                     <Parameters>
                         <Param id="automatic_shadow_transfer_request_on_compare_write" value="false"/>
@@ -283,7 +278,7 @@
                         <Param id="modulation_function_mode" value="XMC_CCU4_SLICE_MODULATION_MODE_CLEAR_ST_OUT"/>
                         <Param id="one_match_event_sr" value="0"/>
                         <Param id="operation_mode" value="XMC_CCU4_SLICE_MODE_COMPARE"/>
-                        <Param id="output_passive_level" value="XMC_CCU4_SLICE_OUTPUT_PASSIVE_LEVEL_HIGH"/>
+                        <Param id="output_passive_level" value="XMC_CCU4_SLICE_OUTPUT_PASSIVE_LEVEL_LOW"/>
                         <Param id="override_trigger_function" value="XMC_CCU4_SLICE_EVENT_NONE"/>
                         <Param id="override_value_function" value="XMC_CCU4_SLICE_EVENT_NONE"/>
                         <Param id="period_match_event_sr" value="0"/>
@@ -298,7 +293,7 @@
                         <Param id="timer_clear_control" value="XMC_CCU4_SLICE_TIMER_CLEAR_MODE_NEVER"/>
                         <Param id="timer_compare_value" value="0"/>
                         <Param id="timer_initial_value" value="0"/>
-                        <Param id="timer_period_value" value="7199"/>
+                        <Param id="timer_period_value" value="0"/>
                         <Param id="trap_function" value="XMC_CCU4_SLICE_EVENT_NONE"/>
                     </Parameters>
                 </Personality>
@@ -326,18 +321,6 @@
                         <Param id="output_strength" value="XMC_GPIO_OUTPUT_STRENGTH_NONE"/>
                     </Parameters>
                 </Personality>
-                <Personality template="xmc_pin" version="1.0" instance="I497ye5N7W8">
-                    <Block location="ioss[0].port[0].pin[6]" locked="true"/>
-                    <Parameters>
-                        <Param id="inFlash" value="true"/>
-                        <Param id="input_hysteresis" value="XMC_GPIO_INPUT_HYSTERESIS_STANDARD"/>
-                        <Param id="input_mode" value="XMC_GPIO_MODE_INPUT_TRISTATE"/>
-                        <Param id="io_function" value="XMC_GPIO_INPUT_OUTPUT"/>
-                        <Param id="output_level" value="XMC_GPIO_OUTPUT_LEVEL_HIGH"/>
-                        <Param id="output_mode" value="XMC_GPIO_MODE_OUTPUT_PUSH_PULL"/>
-                        <Param id="output_strength" value="XMC_GPIO_OUTPUT_STRENGTH_NONE"/>
-                    </Parameters>
-                </Personality>
                 <Personality template="xmc_pin" version="1.0" instance="bfpTXPJzKck">
                     <Block location="ioss[0].port[0].pin[12]" locked="true"/>
                     <Parameters>
@@ -350,7 +333,7 @@
                         <Param id="output_strength" value="XMC_GPIO_OUTPUT_STRENGTH_NONE"/>
                     </Parameters>
                 </Personality>
-                <Personality template="xmc_pin" version="1.0" instance="9rmDZUg6Nu8">
+                <Personality template="xmc_pin" version="1.0" instance="vLMuC-Jw1Jw">
                     <Block location="ioss[0].port[0].pin[14]" locked="true"/>
                     <Parameters>
                         <Param id="inFlash" value="true"/>
@@ -362,7 +345,7 @@
                         <Param id="output_strength" value="XMC_GPIO_OUTPUT_STRENGTH_NONE"/>
                     </Parameters>
                 </Personality>
-                <Personality template="xmc_pin" version="1.0" instance="nLNf6sj6YIs">
+                <Personality template="xmc_pin" version="1.0" instance="fqInzv2A048">
                     <Block location="ioss[0].port[0].pin[15]" locked="true"/>
                     <Parameters>
                         <Param id="inFlash" value="true"/>
@@ -456,6 +439,22 @@
                 </Personality>
                 <Personality template="xmc_pin" version="1.0" instance="DocTj63W-Ss">
                     <Block location="ioss[0].port[3].pin[13]" locked="true"/>
+                    <Parameters>
+                        <Param id="inFlash" value="true"/>
+                        <Param id="input_hysteresis" value="XMC_GPIO_INPUT_HYSTERESIS_STANDARD"/>
+                        <Param id="input_mode" value="XMC_GPIO_MODE_INPUT_TRISTATE"/>
+                        <Param id="io_function" value="XMC_GPIO_INPUT_OUTPUT"/>
+                        <Param id="output_level" value="XMC_GPIO_OUTPUT_LEVEL_LOW"/>
+                        <Param id="output_mode" value="XMC_GPIO_MODE_OUTPUT_PUSH_PULL"/>
+                        <Param id="output_strength" value="XMC_GPIO_OUTPUT_STRENGTH_NONE"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="xmc_pin" version="1.0" instance="p_2S-0-Lo7Y">
+                    <Block location="ioss[0].port[4].pin[6]" locked="true">
+                        <Aliases>
+                            <Alias value="CYBSP_QSPI_D1"/>
+                        </Aliases>
+                    </Block>
                     <Parameters>
                         <Param id="inFlash" value="true"/>
                         <Param id="input_hysteresis" value="XMC_GPIO_INPUT_HYSTERESIS_STANDARD"/>
@@ -715,7 +714,7 @@
                         <Param id="ReceiverStartInterrupt" value="false"/>
                         <Param id="RxFIFOLimit" value="6"/>
                         <Param id="RxFIFOPointer" value="0"/>
-                        <Param id="RxFIFOSize" value="XMC_USIC_CH_FIFO_SIZE_8WORDS"/>
+                        <Param id="RxFIFOSize" value="XMC_USIC_CH_FIFO_SIZE_64WORDS"/>
                         <Param id="SamplePoint" value="8"/>
                         <Param id="ShowSystemRelatedConnections" value="false"/>
                         <Param id="StandardReceiveBufferEvent" value="true"/>

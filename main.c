@@ -52,26 +52,43 @@
 #include "pathfinding.h"
 #include "tests.h"
 
-#define LIDAR_UART_CH XMC_USIC0_CH1
-#define XBEE_UART_CH  XMC_USIC1_CH0
 
 extern int _write(int file, char *ptr, int len);
 
-typedef enum
-{
-  IDLE,
-  MANUAL,
-  AUTOMATIC
-} vehicle_state_t;
-
-
-static vehicle_state_t state;
-static uint8_t command;
 static int16_t speed;
 
-// lidear isr
+// lidar isr
 void USIC0_1_IRQHandler(void)
 {
+  uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
+  XMC_USIC_CH_RXFIFO_ClearEvent(LIDAR_UART_CH, flag);
+
+  if(descriptor)
+  {
+    // wait till level is of descriptor
+    while(XMC_USIC_CH_RXFIFO_GetLevel(LIDAR_UART_CH) < sizeof(RPL_RP_DESC)){}
+    for(uint8_t i = 0; i < sizeof(RPL_RP_DESC); ++i)
+    {
+      RPL_raw_data[i] = XMC_USIC_CH_RXFIFO_GetData(LIDAR_UART_CH);
+    }
+    descriptor = 0;
+  }
+  else
+  {
+    while(!XMC_USIC_CH_RXFIFO_IsEmpty(LIDAR_UART_CH))
+    {
+      RPL_raw_data[RPL_array_index] = XMC_USIC_CH_RXFIFO_GetData(LIDAR_UART_CH);
+      ++RPL_array_index;
+      ++RPL_num_data_packets;
+    }
+  }
+
+  if(RPL_num_data_packets == MAX_RPL_DATA_PACKETS)
+  {
+    RPL_Send_Request(LIDAR_UART_CH, RQ_STOP);
+    RPL_is_data_ready = 1;
+    RPL_state = L_IDLE;
+  }
 
   return;
 }
@@ -99,7 +116,8 @@ void USIC2_0_IRQHandler(void)
 }
 
 
-int main(void){
+int main(void)
+{
   cy_rslt_t result;
 
   /* Initialize the device and board peripherals */

@@ -1,5 +1,8 @@
 #include "stdint.h"
 
+#define XBEE_UART_CH  XMC_USIC1_CH0
+
+
 typedef enum
 {
   IDLE,
@@ -7,8 +10,8 @@ typedef enum
   MANUAL
 } vehicle_state_t;
 
-vehicle_state_t state = IDLE;
-uint8_t command;
+static vehicle_state_t state = IDLE;
+static uint8_t command;
 
 
 void do_thing(uint8_t command);

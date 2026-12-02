@@ -2,10 +2,10 @@
 #define LIDAR_H
 
 #include "xmc_uart.h"
-
 #include "stdint.h"
-
 #include "UART.h"
+
+#define LIDAR_UART_CH XMC_USIC0_CH1
 
 #define RQ_START_FLAG 0xa5
 
@@ -48,15 +48,27 @@
 
 
 #define PAYLOAD_MAX_LENGTH 256
+#define MAX_RPL_DATA_PACKETS 800
+
+typedef enum
+{
+  INIT,
+  L_IDLE,
+  TIMEOUT,
+  STOP,
+  SCAN,
+  PROC,
+  PROTSTOP
+} RPL_state_t;
 
 typedef struct rplidar_request_packet
 {
   uint8_t start;
   uint8_t command;
-  uint8_t payload_size;
-  uint8_t payload[PAYLOAD_MAX_LENGTH];
-  uint8_t checksum;
-} RP_RQ_PKT;
+  // uint8_t payload_size;
+  // uint8_t payload[PAYLOAD_MAX_LENGTH];
+  // uint8_t checksum;
+} RPL_RQ_PKT;
 
 typedef struct rplidar_response_descriptor
 {
@@ -64,10 +76,12 @@ typedef struct rplidar_response_descriptor
   uint8_t flag2;
   uint32_t data; //last 2 bits are send mode
   uint8_t data_type;
-} RP_RP_DESC;
+} RPL_RP_DESC;
 
 typedef struct rplidar_data_packet
 {
+  // this is for a standard scan request
+
   // q[0] = S, q[1] = !S, S = start flag of new scan, when new 360 deg scan
   // quality[7:1] is strength of reflected beam
   uint8_t quality;
@@ -76,17 +90,14 @@ typedef struct rplidar_data_packet
   uint8_t upper_angle;
   uint8_t lower_distance;
   uint8_t upper_distance;
-} RP_DATA_PACKET;
+} RPL_DATA_PACKET;
 
-// typedef struct rplidar_data_response
-// {
-//   uint8_t flag1;   
-//   uint8_t flag2;
-//   uint8_t length;
-//   uint8_t 
-//   uint8_t   
-// } RP_MEASURE_DATA;
-
+typedef struct lidar_data_packet
+{
+  uint8_t quality;
+  uint16_t distance;
+  float angle;
+} LIDAR_DATA_PACKET_t;
 
 typedef enum{
   GOOD,
@@ -94,7 +105,19 @@ typedef enum{
   ERROR
 } RPL_Health;
 
+static RPL_state_t RPL_state;
+
+static volatile uint8_t RPL_is_data_ready;
+static volatile uint8_t descriptor;
+static volatile uint16_t RPL_num_data_packets;
+static volatile uint32_t RPL_array_index;
+static volatile uint8_t RPL_raw_data[MAX_RPL_DATA_PACKETS * sizeof(RPL_DATA_PACKET)];
+
+
+static volatile LIDAR_DATA_PACKET_t measurements[MAX_RPL_DATA_PACKETS];
+
 void RPL_Send_Request(XMC_USIC_CH_t* channel, uint8_t command);
 
+void RPL_Parse_Data();
 
 #endif

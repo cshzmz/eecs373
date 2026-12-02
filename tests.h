@@ -2,10 +2,28 @@
 #include "stdbool.h"
 
 #include "PixyCam.h"
+#include "XBee.h"
+#include "motors.h"
+#include "LIDAR.h"
 
 void test_lidar()
 {
-  
+  if(RPL_state == L_IDLE)
+  {
+    RPL_Send_Request(LIDAR_UART_CH, RQ_SCAN);
+  }
+  else if(RPL_state == SCAN){}
+
+
+
+  if(!RPL_is_data_ready)
+  {
+    // wait
+  }
+  else if(RPL_is_data_ready){
+    RPL_Parse_Data();
+  }
+  return;
 }
 
 void test_motors(void)
