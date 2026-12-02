@@ -57,6 +57,18 @@
 
 extern int _write(int file, char *ptr, int len);
 
+typedef enum
+{
+  IDLE,
+  MANUAL,
+  AUTOMATIC
+} vehicle_state_t;
+
+
+static vehicle_state_t state;
+static uint8_t command;
+static int16_t speed;
+
 // lidear isr
 void USIC0_1_IRQHandler(void)
 {
