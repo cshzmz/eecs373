@@ -90,3 +90,42 @@ void set_speed_right(int16_t speed) {
         XMC_GPIO_SetOutputHigh(HBRIDGE_IN2_PORT, HBRIDGE_IN2_PIN);
     }
 }
+
+// Input the x location of our target and a bool if person in front of robot
+// Purpose Drives the vehcile towards target and turns if necessary.
+// after xmc_delay_time_ms time is will stop so can recaulate as necessary.
+void drive_motors(int target_x, bool object_in_front,int xmc_delay_time_ms){
+    // if there is an object in front of us, a pedestrian, then we will turn more agressevly to attempt to avoid person in front.
+    // Potentially could change Lidar scan output to have a more descriptive output ie location of person in front
+    // to make more infromed decision
+    if(object_in_front){
+        if(target_x < 147) {
+            increment_towards_speed_left(-20);
+            increment_towards_speed_right(70);
+            printf("Turning right!");
+        }
+        else if (target_x > 167) {
+            increment_towards_speed_left(70);
+            increment_towards_speed_right(-20);
+            printf("Turning left!");
+        } 
+    }
+    //turn towwards target
+    else{
+        if(target_x < 147) {
+            increment_towards_speed_left(-10);
+            increment_towards_speed_right(60);
+            printf("Turning right!");
+        }
+        else if (target_x > 167) {
+            increment_towards_speed_left(60);
+            increment_towards_speed_right(-10);
+            printf("Turning left!");
+        } 
+    }
+    //drive forwards
+    ncrement_towards_speed(60);
+    XMC_Delay(xmc_delay_time_ms);
+    //stop and do pixy2 target capture and lidar scan
+    ncrement_towards_speed(0);
+}

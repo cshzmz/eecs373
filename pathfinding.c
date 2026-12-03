@@ -34,3 +34,33 @@ void follow_pixy() {
       break;
   }
 }
+
+// returns the x location of traget and -1 if can not find objecy.
+int pixy_target_x_loc() {
+  // if we attempt to capture the target 10 times and can't return -1
+  uint8_t count = 0
+  while(count < 10){
+    switch(PC_Poll())
+  {
+    case PC_STATUS_READY:
+    {
+      PC_PH header;
+      PC_OBJ_BLK block;
+      uint8_t ret = PC_GetBlock(&header, &block);
+      if     (ret == PC_OK)           {
+
+        return block.x;
+
+      }
+      break;
+    }
+    case PC_STATUS_IDLE:
+      PC_Request_Block(REQUEST_TYPE_BLOCKS, RQ_PAYLOAD_LEN_BLOCKS, SIGMAP(0), 0x01);
+      break;
+    default:
+      break;
+  }
+  }
+  return -1;
+  
+}

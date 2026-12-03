@@ -39,7 +39,18 @@
 
 #include "cybsp.h"
 #include "cy_utils.h"
-#include <stdio.h>
+#include "stdint.h"
+#include "stdio.h"
+#include "stdlib.h"
+#include "stdbool.h"
+
+// custom headers
+#include "PixyCam.h"
+#include "UART.h"
+#include "motors.h"
+#include "LIDAR.h"
+#include "pathfinding.h"
+#include "tests.h"
 
 //for print f
 int _write(int file, char *ptr, int len)
@@ -65,14 +76,26 @@ int main(void)
     {
         CY_ASSERT(0);
     }
-    
+    //TODO: When to stop for loop
+    // How to judge when close enough to target to stop?
     for (;;)
     {
-        // currently commit out because functions don't exist yet. 
-        // int16_t x_cordinate_target = pixy_cam_dectect_target();
-        // bool object_in_front = lidar_scan();
+       
+        //TODO add some code to handle if returns -1 ie can't find target.
+        //x_cordinate_target get the x cordinate of our target in the pixy2 image.
+        //We use this to decide if we need to turn and in what direction
+        int x_cordinate_target = pixy_target_x_loc();
+        // Does 1 full rotation and decides wheterh there is standing right in front of us
+        // if person in front of us returns true
+        bool object_in_front = lidar_scan();
+        //Xbee currently not working so only 1 way communication to robot fine for now
         // transmit_message(x_coordinate_target,object_in_front);
-        // drive_motors(x_coordinate_target,object_in_front);
+
+        
+        // input x_cor and object_in_front bool and then deterimines motor behvaior ie turning and  going forwards for xmc_delay_time_ms
+        // the vehicle then stops so can recapture target and rescan lidar.
+        int xmc_delay_time_ms = 100
+        drive_motors(x_coordinate_target,object_in_front, xmc_delay_time_ms);
 
     }
 }

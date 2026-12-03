@@ -24,4 +24,5 @@ void increment_towards_speed_left(int16_t speed);
 
 void increment_towards_speed_right(int16_t speed);
 
+void drive_motors(int target_x, bool object_in_front, int xmc_delay_time_ms);
 #endif
