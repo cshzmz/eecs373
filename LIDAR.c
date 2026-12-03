@@ -1,31 +1,135 @@
 #include "LIDAR.h"
-
-void RPL_Send_Request(XMC_USIC_CH_t* channel, uint8_t command)
+// our array where we will store 1 rotation
+static uint8_t storage[NUMOFBYTES];
+bool Lidar_Scan(XMC_USIC_CH_t* channel)
 {
-  // RP_RQ_PKT request;
-  uint8_t checksum = 0 ^ RQ_START_FLAG ^ command ^ 0x00;
-  uint8_t request[4] = {RQ_START_FLAG, command, 0x00, checksum};
-  RPL_is_data_ready = 0;
-  descriptor = 1;                         // flag to save descriptor specifically
-  RPL_num_data_packets = 0;               // initially 0 data packets in array
-  RPL_array_index = sizeof(RPL_RP_DESC);  // start at size of response desc, padding
+  //wait 1 sec
+    XMC_Delay(1000);
+    //uint16_t XMC_UART_CH_GetReceivedData	(	XMC_USIC_CH_t *const 	channel	)	
+    //send stop
+    XMC_UART_CH_Transmit	(	channel, 0xA5)	;
+    XMC_UART_CH_Transmit	(	channel, 0x25)	;
+    XMC_Delay(5);
+  
+   
+    printf("Output \r \n");
+     XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
+    XMC_UART_CH_Transmit	(	channel, 0xA5)	;
+    XMC_UART_CH_Transmit	(	channel, 0x52)	;
+    
+         
+    for( int i = 0; i < 10; i ++){
+        while( ! (XMC_UART_CH_GetStatusFlag(channel) & XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED) ){
+        //wait until receive everything
+        }
+        XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
+  
+                volatile uint16_t message = (uint16_t) (XMC_UART_CH_GetReceivedData	(	 channel	) & 0xFF) ;
+                
+                if( i ==0){
+                    while(message != 0xA5){
+                        message = (uint16_t) (XMC_UART_CH_GetReceivedData	(	 channel	) & 0xFF) ;
+                }
+                }
+                printf("%x \r" , message);
+            }
+            printf("\n\r");
+    
 
-  RPL_state = SCAN;
+    XMC_Delay(20);
+        volatile uint8_t sample_byte = 0;
+        //global
+        // about 1400 measurements per scan and 5 bytes per measurement
+        // const uint16_t NUMOFBYTES = 1450 * 5;
+        // volatile uint8_t storage[NUMOFBYTES];
+        //for verification all bytees written will insert FF to array
+        for(int i = 0; i < NUMOFBYTES; i++){
+            storage[i] = 0xFF;
+        }
+    //intilazizaton 7 bit message
+    XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
+    XMC_UART_CH_Transmit(channel, 0xA5)	;
+    XMC_UART_CH_Transmit(channel, 0x20)	;
+            for( int i = 0; i < 7; i ++){
+                while( ! (XMC_UART_CH_GetStatusFlag(channel) & XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED) ){
+        //wait until receive everything
+        }
+        XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
+                volatile uint16_t message = (uint16_t) (XMC_UART_CH_GetReceivedData	(	 channel	) & 0xFF) ;
+                //printf("%x \r" , message);
+            }
+        //printf("\n");
 
-  UART_Write(channel, request, sizeof(request));
-  return;
-}
 
-void RPL_Parse_Data()
-{
-  // descriptor part
 
-  // data part
-  for(uint16_t i = 0; i < 100; ++i)
-  {
-    uint16_t index = i*sizeof(RPL_DATA_PACKET) + sizeof(RPL_RP_DESC);
-    measurements[i].quality  = RPL_raw_data[index];
-    measurements[i].angle    = (360.0f/65535.0f)*(float)((uint16_t)RPL_raw_data[index + 2] << 8 | RPL_raw_data[index + 1]);
-    measurements[i].distance = (uint16_t)RPL_raw_data[index + 4] | RPL_raw_data[3];
-  }
+    for (int i = 0; i < NUMOFBYTES; i++)
+    {
+        while( ! (XMC_UART_CH_GetStatusFlag(channel) & XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED) ){
+        //wait until receive everything
+
+            }
+                XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
+                //static cast throws way top 8 bits
+                sample_byte = (uint8_t) (XMC_UART_CH_GetReceivedData	(	 channel	) ) ;
+                storage[i] = sample_byte;
+
+        
+            
+        
+        
+    
+    }
+    //send stop have to wait 1 ms
+       XMC_UART_CH_Transmit	(	channel, 0xA5)	;
+    XMC_UART_CH_Transmit	(	channel, 0x25)	;
+    XMC_Delay(5);
+    printf("Done \n \r");
+    //Only print the entire storage array if we are trying to debug the lidar
+    #ifdef LIDAR_DEBUG
+    for(int i = 0; i < NUMOFBYTES ; i ++){
+        if(i % 5 == 0){
+            printf("\n \r i = %d " , i);
+        }
+            printf("%x  " , storage[i]);
+        
+        
+    }
+    printf("end \n" );
+    #endif 
+    uint8_t count = 0;
+    for (int i = 0 ; i < (NUMOFBYTES / 5); i ++){
+        uint8_t byte0 = storage[5 * i];
+        uint8_t byte1 = storage[5 * i + 1];
+        uint8_t byte2 = storage[5 * i + 2];
+        uint8_t byte3 = storage[5 * i + 3];
+        uint8_t byte4 = storage[5 * i + 4];
+        uint8_t  s_bit = byte0 & 0x01;
+        uint8_t s_inv = (byte0 >> 1) & 0x01;
+        float quality = (byte0 >> 2) & 0x3F;
+        uint8_t c_bit = byte1 & 0x01;
+
+        float angle_q6 = (byte2 << 7) | (byte1 >> 1);
+        float angle_deg = angle_q6 / 64.0;
+
+        float distance_q2 = (byte4 << 8) | byte3;
+        float distance_mm = distance_q2 / 4.0;
+        if ((c_bit == 1) &&  (s_bit != s_inv) &&  distance_mm > 0){
+            // if point angle is greater than 345 or less than 20 degrees then obj is in front of us
+            bool object_in_front_angle = (angle_deg >= 345.0 ) || (angle_deg <=20.0);
+            //valid distance is if lidar point is within 1 meters of front of lidar.
+            bool valid_distance =  (distance_mm < 1000.0);
+            if((object_in_front_angle) && (valid_distance)){
+                count++;
+            }
+        }
+        
+    }
+    if(count > 7){
+            printf("Object In front Count = %d \n \r", count);
+            return true;
+        }
+        else{
+            printf("No Object in Front Count = %d \n \r",count);
+            return false;
+        }
 }
