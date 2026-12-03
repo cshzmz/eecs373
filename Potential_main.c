@@ -68,10 +68,11 @@ int main(void)
     
     for (;;)
     {
-        int16_t x_cordinate_target = pixy_cam_dectect_target();
-        bool object_in_front = lidar_scan();
-        transmit_message(x_coordinate_target,object_in_front);
-        drive_motors(x_coordinate_target,object_in_front);
+        // currently commit out because functions don't exist yet. 
+        // int16_t x_cordinate_target = pixy_cam_dectect_target();
+        // bool object_in_front = lidar_scan();
+        // transmit_message(x_coordinate_target,object_in_front);
+        // drive_motors(x_coordinate_target,object_in_front);
 
     }
 }
