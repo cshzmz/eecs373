@@ -19,7 +19,7 @@
 
 // Does a scan of the sourroundings and if there is a object in front will return true
 // Note: Will probably remove all the printf lines in this function later
-bool Lidar_Scan(XMC_USIC_CH_t* channel);
+bool lidar_scan(XMC_USIC_CH_t* channel);
 
 
 #endif

@@ -1,7 +1,7 @@
 #include "LIDAR.h"
 // our array where we will store 1 rotation
 static uint8_t storage[NUMOFBYTES];
-bool Lidar_Scan(XMC_USIC_CH_t* channel)
+bool lidar_scan(XMC_USIC_CH_t* channel)
 {
   //wait 1 sec
     XMC_Delay(1000);
