@@ -1,5 +1,7 @@
 #include "XBee.h"
 
+volatile vehicle_state_t state = IDLE;
+
 void do_thing(uint8_t command)
 {
   switch (command)

@@ -51,6 +51,7 @@
 #include "LIDAR.h"
 #include "pathfinding.h"
 #include "tests.h"
+#include "XBee.h"
 
 
 extern int _write(int file, char *ptr, int len);
