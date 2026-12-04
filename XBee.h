@@ -10,7 +10,7 @@ typedef enum
   MANUAL
 } vehicle_state_t;
 
-static vehicle_state_t state = AUTOMATIC;
+static vehicle_state_t state = IDLE;
 //static uint8_t command;
 
 

@@ -30,27 +30,35 @@ void move(int16_t speed)
   set_speed_right(speed);
 }
 
-void increment_towards_speed(int16_t speed) {
+void increment_towards_speed(int16_t speed, int increment) {
     printf("Current speeds: %d, %d\n", current_speed_left, current_speed_right);
-    increment_towards_speed_left(speed);
-    increment_towards_speed_right(speed);
+    increment_towards_speed_left(speed, increment);
+    increment_towards_speed_right(speed, increment);
 }
 
 
-void increment_towards_speed_left(int16_t speed) {
-    if (current_speed_left < speed) {
-        set_speed_left(++current_speed_left);
+void increment_towards_speed_left(int16_t speed, int increment) {
+    if (current_speed_left + increment <= speed) {
+        current_speed_left += increment;
+        set_speed_left(current_speed_left);
     }
-    else if (current_speed_left > speed) {
-        set_speed_left(--current_speed_left);
+    else if (current_speed_left - increment >= speed) {
+        current_speed_left -= increment;
+        set_speed_left(current_speed_left);
+    } else {
+        set_speed_left(speed);
     }
 }
 
-void increment_towards_speed_right(int16_t speed) {
-    if (current_speed_right < speed) {
-        set_speed_right(++current_speed_right);
-    } else if (current_speed_right > speed) {
-        set_speed_right(--current_speed_right);
+void increment_towards_speed_right(int16_t speed, int increment) {
+    if (current_speed_right + increment <= speed) {
+        current_speed_right += increment;
+        set_speed_right(current_speed_right);
+    } else if (current_speed_right - increment >= speed) {
+        current_speed_right -= increment;
+        set_speed_right(current_speed_right);
+    } else {
+        set_speed_right(speed);
     }
 }
 
@@ -100,32 +108,32 @@ void drive_motors(int target_x, bool object_in_front,int xmc_delay_time_ms){
     // to make more infromed decision
     if(object_in_front){
         if(target_x < 147) {
-            increment_towards_speed_left(-20);
-            increment_towards_speed_right(70);
+            increment_towards_speed_left(-20, 1);
+            increment_towards_speed_right(70, 1);
             printf("Turning right!");
         }
         else if (target_x > 167) {
-            increment_towards_speed_left(70);
-            increment_towards_speed_right(-20);
+            increment_towards_speed_left(70, 1);
+            increment_towards_speed_right(-20, 1);
             printf("Turning left!");
         } 
     }
     //turn towwards target
     else{
         if(target_x < 147) {
-            increment_towards_speed_left(-10);
-            increment_towards_speed_right(60);
+            increment_towards_speed_left(-10, 1);
+            increment_towards_speed_right(60, 1);
             printf("Turning right!");
         }
         else if (target_x > 167) {
-            increment_towards_speed_left(60);
-            increment_towards_speed_right(-10);
+            increment_towards_speed_left(60, 1);
+            increment_towards_speed_right(-10, 1);
             printf("Turning left!");
         } 
     }
     //drive forwards
-    increment_towards_speed(60);
+    increment_towards_speed(60, 1);
     XMC_Delay(xmc_delay_time_ms);
     //stop and do pixy2 target capture and lidar scan
-    increment_towards_speed(0);
+    increment_towards_speed(0, 1);
 }

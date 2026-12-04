@@ -11,16 +11,16 @@ void follow_pixy() {
       if     (ret == PC_OK)           {
 
         if      (block.x < 147) {
-            increment_towards_speed_left(30);
-            increment_towards_speed_right(60);
+            increment_towards_speed_left(20, 2);
+            increment_towards_speed_right(70, 2);
             printf("Turning right!");
         }
         else if (block.x > 167) {
-            increment_towards_speed_left(60);
-            increment_towards_speed_right(30);
+            increment_towards_speed_left(70, 2);
+            increment_towards_speed_right(20, 2);
             printf("Turning left!");
         } else {
-            increment_towards_speed(60);
+            increment_towards_speed(60, 2);
             printf("Going straight!");
         }
 

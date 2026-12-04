@@ -112,24 +112,24 @@ int main(void)
     {
       if(command == 'a')
       {
-        increment_towards_speed_left(-40);
-        increment_towards_speed_right(80);
+        increment_towards_speed_left(-40, 1);
+        increment_towards_speed_right(80, 1);
         printf("turning left\n");
       }
       else if(command == 'd')
       {
-        increment_towards_speed_left(80);
-        increment_towards_speed_right(-40);
+        increment_towards_speed_left(80, 1);
+        increment_towards_speed_right(-40, 1);
         printf("turning right\n");
       }
       else if(command == 'w')
       {
-        increment_towards_speed(50);
+        increment_towards_speed(50, 1);
         printf("moving forward: %d\n", speed);
       }
       else if(command == 's')
       {
-        increment_towards_speed(-50);
+        increment_towards_speed(-50, 1);
         printf("moving back: %d\n", speed);
       }
     }
