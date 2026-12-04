@@ -38,7 +38,7 @@ void follow_pixy() {
 // returns the x location of traget and -1 if can not find objecy.
 int pixy_target_x_loc() {
   // if we attempt to capture the target 10 times and can't return -1
-  uint8_t count = 0
+  uint8_t count = 0;
   while(count < 10){
     switch(PC_Poll())
   {
