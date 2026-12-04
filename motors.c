@@ -124,8 +124,8 @@ void drive_motors(int target_x, bool object_in_front,int xmc_delay_time_ms){
         } 
     }
     //drive forwards
-    ncrement_towards_speed(60);
+    increment_towards_speed(60);
     XMC_Delay(xmc_delay_time_ms);
     //stop and do pixy2 target capture and lidar scan
-    ncrement_towards_speed(0);
+    increment_towards_speed(0);
 }
