@@ -134,5 +134,8 @@ int main(void)
         printf("moving back: %d\n", speed);
       }
     }
+    else {
+      increment_towards_speed(0, 1);
+    }
   }
 }

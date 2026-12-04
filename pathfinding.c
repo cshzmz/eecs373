@@ -10,17 +10,17 @@ void follow_pixy() {
       uint8_t ret = PC_GetBlock(&header, &block);
       if     (ret == PC_OK)           {
 
-        if      (block.x < 147) {
-            increment_towards_speed_left(20, 2);
-            increment_towards_speed_right(70, 2);
+        if      (block.x < 127) {
+            increment_towards_speed_left(-10, 2);
+            increment_towards_speed_right(80, 2);
             printf("Turning right!");
         }
-        else if (block.x > 167) {
-            increment_towards_speed_left(70, 2);
-            increment_towards_speed_right(20, 2);
+        else if (block.x > 187) {
+            increment_towards_speed_left(80, 2);
+            increment_towards_speed_right(-10, 2);
             printf("Turning left!");
         } else {
-            increment_towards_speed(60, 2);
+            increment_towards_speed(50, 2);
             printf("Going straight!");
         }
 
