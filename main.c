@@ -59,20 +59,20 @@ extern int _write(int file, char *ptr, int len);
 static int16_t speed;
 static volatile uint8_t command;
 
-// xbee isr
-void USIC1_0_IRQHandler(void)
-{
+// // xbee isr
+// void USIC1_0_IRQHandler(void)
+// {
   
-  uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
-  XMC_USIC_CH_RXFIFO_ClearEvent(XBEE_UART_CH, flag);
+//   uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
+//   XMC_USIC_CH_RXFIFO_ClearEvent(XBEE_UART_CH, flag);
 
-  while(!XMC_USIC_CH_RXFIFO_IsEmpty(XBEE_UART_CH))
-  {command = XMC_USIC_CH_RXFIFO_GetData(XBEE_UART_CH);}
+//   while(!XMC_USIC_CH_RXFIFO_IsEmpty(XBEE_UART_CH))
+//   {command = XMC_USIC_CH_RXFIFO_GetData(XBEE_UART_CH);}
 
-  do_thing(command);
+//   do_thing(command);
 
-  return;
-}
+//   return;
+// }
 
 // pixy isr
 void USIC2_0_IRQHandler(void)
@@ -96,10 +96,10 @@ int main(void)
   PC_Init();
 
 
-  // enable all IRQ
-  // xbee isr works when this is here, idfk
-  NVIC_EnableIRQ(USIC0_1_IRQn);
-  NVIC_EnableIRQ(USIC1_0_IRQn);
+  // // enable all IRQ
+  // // xbee isr works when this is here, idfk
+  // NVIC_EnableIRQ(USIC0_1_IRQn);
+  // NVIC_EnableIRQ(USIC1_0_IRQn);
   NVIC_EnableIRQ(USIC2_0_IRQn);
 
   for (;;)
@@ -107,7 +107,14 @@ int main(void)
     // test_pixy_cam();
     if(state == AUTOMATIC)
     {
-      follow_pixy();
+      for(int i = 0; i < 100000; i ++){
+        follow_pixy();
+      }
+      
+      bool object = lidar_scan(XMC_UART0_CH1);
+      if(object){
+        //move(-50);
+      }
     }
     else if(state == MANUAL)
     {
