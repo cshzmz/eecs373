@@ -59,20 +59,20 @@ extern int _write(int file, char *ptr, int len);
 static int16_t speed;
 static volatile uint8_t command;
 
-// // xbee isr
-// void USIC1_0_IRQHandler(void)
-// {
+// xbee isr
+void USIC1_0_IRQHandler(void)
+{
   
-//   uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
-//   XMC_USIC_CH_RXFIFO_ClearEvent(XBEE_UART_CH, flag);
+  uint32_t flag = XMC_USIC_CH_RXFIFO_EVENT_STANDARD | XMC_USIC_CH_RXFIFO_EVENT_ALTERNATE;
+  XMC_USIC_CH_RXFIFO_ClearEvent(XBEE_UART_CH, flag);
 
-//   while(!XMC_USIC_CH_RXFIFO_IsEmpty(XBEE_UART_CH))
-//   {command = XMC_USIC_CH_RXFIFO_GetData(XBEE_UART_CH);}
+  while(!XMC_USIC_CH_RXFIFO_IsEmpty(XBEE_UART_CH))
+  {command = XMC_USIC_CH_RXFIFO_GetData(XBEE_UART_CH);}
 
-//   do_thing(command);
+  do_thing(command);
 
-//   return;
-// }
+  return;
+}
 
 // pixy isr
 void USIC2_0_IRQHandler(void)
@@ -107,11 +107,24 @@ int main(void)
     // test_pixy_cam();
     if(state == AUTOMATIC)
     {
+      char* message1 = "start pixy scan\n";
+      void UART_Write(XBEE_UART_CH, message1, strlen(message1));
+
       for(int i = 0; i < 100000; i ++){
         follow_pixy();
       }
-      
+      char* message2 = "end pixy scan\n";
+      void UART_Write(XBEE_UART_CH, message2, strlen(message2));
+
+      //start scan
+      char* message3 = "start lidar scan\n";
+      void UART_Write(XBEE_UART_CH, message3, strlen(message3));
       bool object = lidar_scan(XMC_UART0_CH1);
+      
+      //end scan
+      char* message4 = " end lidar scan\n";
+      void UART_Write(XBEE_UART_CH, message4, strlen(message4));
+
       if(object){
         //move(-50);
       }
