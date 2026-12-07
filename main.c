@@ -56,7 +56,10 @@
 
 extern int _write(int file, char *ptr, int len);
 
+extern volatile vehicle_state_t state;
+extern volatile uint8_t command;
 static int16_t speed;
+
 
 // extern volatile vehicle_state_t state;
 // extern volatile uint8_t command;
@@ -96,6 +99,8 @@ int main(void)
   }
 
   PC_Init();
+  state = MANUAL;
+  state = IDLE;
 
   // // enable all IRQ
   // // xbee isr works when this is here, idfk

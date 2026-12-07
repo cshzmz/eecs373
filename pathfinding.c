@@ -34,19 +34,6 @@ void follow_pixy() {
   }
 }
 
-/*
-void get_frame()
-{
-  
-
-
-}
-
-
-*/
-
-
-
 // returns the x location of traget and -1 if can not find objecy.
 int pixy_target_x_loc()
 {
