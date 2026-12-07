@@ -26,7 +26,9 @@
 /* bit 0 = sig1 ... bit 6 = sig7, bit 7 = color codes */
 #define SIGMAP(x)               ((uint8_t)(0x1U << (x)))
 #define SIGMAP_ALL              0xFF
- 
+#define SIGNATURE               6 //n-1
+
+
 /* PC_GetBlock return codes */
 #define PC_OK                   0
 #define PC_ERR_CHECKSUM         1

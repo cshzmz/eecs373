@@ -31,7 +31,7 @@ void move(int16_t speed)
 }
 
 void increment_towards_speed(int16_t speed, int increment) {
-    printf("Current speeds: %d, %d\n", current_speed_left, current_speed_right);
+    // printf("Current speeds: %d, %d\n", current_speed_left, current_speed_right);
     increment_towards_speed_left(speed, increment);
     increment_towards_speed_right(speed, increment);
 }

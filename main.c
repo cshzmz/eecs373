@@ -57,9 +57,11 @@
 extern int _write(int file, char *ptr, int len);
 
 static int16_t speed;
-static volatile uint8_t command;
 
-// xbee isr
+// extern volatile vehicle_state_t state;
+// extern volatile uint8_t command;
+
+// // xbee isr
 void USIC1_0_IRQHandler(void)
 {
   
@@ -95,11 +97,10 @@ int main(void)
 
   PC_Init();
 
-
   // // enable all IRQ
   // // xbee isr works when this is here, idfk
   // NVIC_EnableIRQ(USIC0_1_IRQn);
-  // NVIC_EnableIRQ(USIC1_0_IRQn);
+  NVIC_EnableIRQ(USIC1_0_IRQn);
   NVIC_EnableIRQ(USIC2_0_IRQn);
 
   for (;;)
@@ -108,25 +109,29 @@ int main(void)
     if(state == AUTOMATIC)
     {
       char* message1 = "start pixy scan\n";
-      void UART_Write(XBEE_UART_CH, message1, strlen(message1));
+      UART_Write(XBEE_UART_CH, (uint8_t*)message1, strlen(message1));
 
-      for(int i = 0; i < 100000; i ++){
+      for(int i = 0; i < 1000000; i ++){
         follow_pixy();
       }
-      char* message2 = "end pixy scan\n";
-      void UART_Write(XBEE_UART_CH, message2, strlen(message2));
+      //char* message2 = "end pixy scan\n";
+      // UART_Write(XBEE_UART_CH, (uint8_t*)message2, strlen(message2));
 
       //start scan
       char* message3 = "start lidar scan\n";
-      void UART_Write(XBEE_UART_CH, message3, strlen(message3));
+      move(0);
+      UART_Write(XBEE_UART_CH, (uint8_t*)message3, strlen(message3));
       bool object = lidar_scan(XMC_UART0_CH1);
       
       //end scan
-      char* message4 = " end lidar scan\n";
-      void UART_Write(XBEE_UART_CH, message4, strlen(message4));
+      //char* message4 = " end lidar scan\n";
+      // UART_Write(XBEE_UART_CH, (uint8_t*)message4, strlen(message4));
 
       if(object){
-        //move(-50);
+        move(0);
+        char* message_final = "Detected Object Stop \n";
+        UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
+        return 0;
       }
     }
     else if(state == MANUAL)

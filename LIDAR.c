@@ -14,29 +14,41 @@ bool lidar_scan(XMC_USIC_CH_t* channel)
     // XMC_Delay(5);
   
    
-    printf("Output \r \n");
-     XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
-     XMC_Delay(20);
-    XMC_UART_CH_Transmit	(	channel, 0xA5)	;
-    XMC_UART_CH_Transmit	(	channel, 0x52)	;
+    // printf("Output \r \n");
+    // XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
+    // XMC_Delay(20);
+    // XMC_UART_CH_Transmit(channel, 0xA5);
+    // XMC_UART_CH_Transmit(channel, 0x52);
     
          
-    for( int i = 0; i < 10; i ++){
-        while( ! (XMC_UART_CH_GetStatusFlag(channel) & XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED) ){
-        //wait until receive everything
-        }
-        XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
+    // for( int i = 0; i < 10; i ++){
+    //     int while_counter =0;
+    //     while( ! (XMC_UART_CH_GetStatusFlag(channel) & XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED) ){
+    //         while_counter++;
+    //         if(while_counter >100000){
+    //             Lidar_Stuck(channel);
+    //             return false;
+    //         }
+    //     //wait until receive everything
+    //     }
+    //     XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
   
-                volatile uint16_t message = (uint16_t) (XMC_UART_CH_GetReceivedData	(	 channel	) & 0xFF) ;
+    //             volatile uint16_t message = (uint16_t) (XMC_UART_CH_GetReceivedData	(	 channel	) & 0xFF) ;
                 
-                if( i ==0){
-                    while(message != 0xA5){
-                        message = (uint16_t) (XMC_UART_CH_GetReceivedData	(	 channel	) & 0xFF) ;
-                }
-                }
-                //printf("%x \r" , message);
-            }
-            //printf("\n\r");
+    //         //     if( i ==0){
+    //         //         int first_counter = 0;
+    //         //         while(message != 0xA5){
+    //         //             first_counter++;
+    //         // if(first_counter >100000){
+    //         //     Lidar_Stuck(channel);
+    //         //     return false;
+    //         // }
+    //         //             message = (uint16_t) (XMC_UART_CH_GetReceivedData	(	 channel	) & 0xFF) ;
+    //         //     }
+    //         //     }
+    //             //printf("%x \r" , message);
+    //         }
+    //         //printf("\n\r");
     
 
     XMC_Delay(20);
@@ -46,9 +58,9 @@ bool lidar_scan(XMC_USIC_CH_t* channel)
         // const uint16_t NUMOFBYTES = 1450 * 5;
         // volatile uint8_t storage[NUMOFBYTES];
         //for verification all bytees written will insert FF to array
-        for(int i = 0; i < NUMOFBYTES; i++){
-            storage[i] = 0xFF;
-        }
+        // for(int i = 0; i < NUMOFBYTES; i++){
+        //     storage[i] = 0xFF;
+        // }
     //intilazizaton 7 bit message
     //XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
     XMC_UART_CH_ClearStatusFlag(channel, XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED |
@@ -58,13 +70,31 @@ bool lidar_scan(XMC_USIC_CH_t* channel)
     XMC_Delay(20);
     XMC_UART_CH_Transmit(channel, 0xA5)	;
     XMC_UART_CH_Transmit(channel, 0x20)	;
+    int while_counter = 0;
             for( int i = 0; i < 7; i ++){
                 while( ! (XMC_UART_CH_GetStatusFlag(channel) & XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED) ){
         //wait until receive everything
+        while_counter++;
+            if(while_counter >500000){
+                Lidar_Stuck(channel);
+                return false;
+            }
         }
         XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
                 info[i] = (uint16_t) (XMC_UART_CH_GetReceivedData	(	 channel	) & 0xFF) ;
-                
+                if( i ==0){
+                    int first_counter = 0;
+                    while(info[0] != 0xA5){
+                        first_counter++;
+            if(first_counter >100000){
+                Lidar_Stuck(channel);
+                char* message_fail = "Lidar Stuck Status\n";
+            UART_Write(XBEE_UART_CH, (uint8_t*)message_fail, strlen(message_fail));
+                return false;
+            }
+                        info[0] = (uint16_t) (XMC_UART_CH_GetReceivedData	(	 channel	) & 0xFF) ;
+                }
+                }
                 //printf("%x \r" , message);
             }
         //printf("\n");
@@ -77,7 +107,15 @@ bool lidar_scan(XMC_USIC_CH_t* channel)
 
     for (int i = 0; i < NUMOFBYTES; i++)
     {
+        //int while_counter = 0;
         while( ! (XMC_UART_CH_GetStatusFlag(channel) & XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED) ){
+            // while_counter++;
+            // if(while_counter >500000){
+            //     Lidar_Stuck(channel);
+            // char* message_fail = "Lidar Stuck Data\n";
+            // UART_Write(XBEE_UART_CH, (uint8_t*)message_fail, strlen(message_fail));
+            //     return false;
+            // }
         //wait until receive everything
 
             }
@@ -130,19 +168,29 @@ bool lidar_scan(XMC_USIC_CH_t* channel)
             // if point angle is greater than 345 or less than 20 degrees then obj is in front of us
             bool object_in_front_angle = (angle_deg >= 345.0 ) || (angle_deg <=20.0);
             //valid distance is if lidar point is within 1 meters of front of lidar.
-            bool valid_distance =  (distance_mm < 1000.0);
+            bool valid_distance =  (distance_mm < 500.0);
             if((object_in_front_angle) && (valid_distance)){
                 count++;
             }
         }
         
     }
-    if(count > 5){
-            printf("Object In front Count = %d \n \r", count);
-            return true;
-        }
-        else{
-            printf("No Object in Front Count = %d \n \r",count);
-            return false;
-        }
+    if(count > 0){
+      printf("Object In front Count = %d \n \r", count);
+      return true;
+    }
+    else
+    {
+        printf("No Object in Front Count = %d \n \r",count);
+        return false;
+    }
+}
+
+
+void Lidar_Stuck(XMC_USIC_CH_t* channel){
+    //send stop have to wait 1 ms
+    XMC_UART_CH_Transmit	(	channel, 0xA5)	;
+    XMC_UART_CH_Transmit	(	channel, 0x25)	;
+    XMC_Delay(5);
+    
 }

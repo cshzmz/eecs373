@@ -15,7 +15,7 @@ typedef enum
 } vehicle_state_t;
 
 extern volatile vehicle_state_t state;
-//static uint8_t command;
+static volatile uint8_t command;
 
 
 void do_thing(uint8_t command);
