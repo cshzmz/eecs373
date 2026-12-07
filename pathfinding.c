@@ -1,36 +1,27 @@
 #include "pathfinding.h"
 
 void follow_pixy() {
-  switch(PC_Poll())
-  {
-    case PC_STATUS_READY:
-    {
-      PC_PH header;
-      PC_OBJ_BLK block;
-      uint8_t ret = PC_GetBlock(&header, &block);
-      if(ret == PC_OK)
-      {
-        if(block.x < 127)
-        {
-          increment_towards_speed_left(-80, 5);
-          increment_towards_speed_right(80, 5);
-        }
-        else if(block.x > 187)
-        {
-          increment_towards_speed_left(80, 5);
-          increment_towards_speed_right(-80, 5);
-        }
-        else{increment_towards_speed(80, 5);}
-      }
-      else if(ret == PC_EMPTY)
-        {increment_towards_speed(80, 5);}
-      break;
-    }
-    case PC_STATUS_IDLE:
-      PC_Request_Block(REQUEST_TYPE_BLOCKS, RQ_PAYLOAD_LEN_BLOCKS, SIGMAP(SIGNATURE), 0x01);
-      break;
-    default:
-      break;
+  int x = pixy_target_x_loc();
+
+  // Speed is linearly dependent on x
+  int16_t speed_left = 0;
+  int16_t speed_right = 0;
+  if (0 <= x && x <= 157) {
+
+    speed_left = (180*x)/157 - 100;
+    speed_right = (-20*x)/157 + 100;
+    increment_towards_speed_left(speed_left, 5);
+    increment_towards_speed_right(speed_right, 5);
+
+  } else if (158 <= x && x <= 315) {
+
+    speed_left = (20*(x-158))/157 + 80;
+    speed_right = (-180*(x-158))/157 + 100;
+    increment_towards_speed_left(speed_left, 5);
+    increment_towards_speed_right(speed_right, 5);
+
+  } else if (x == -1) {
+    increment_towards_speed(80, 5);
   }
 }
 
