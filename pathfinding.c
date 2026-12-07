@@ -1,5 +1,7 @@
 #include "pathfinding.h"
 
+const int16_t FORWARD_SPEED = 80;
+
 void follow_pixy() {
   int x = pixy_target_x_loc();
 
@@ -8,15 +10,15 @@ void follow_pixy() {
   int16_t speed_right = 0;
   if (0 <= x && x <= 157) {
 
-    speed_left = (180*x)/157 - 100;
-    speed_right = (-20*x)/157 + 100;
+    speed_left = ((100+FORWARD_SPEED)*x)/157 - 100;
+    speed_right = (-(100-FORWARD_SPEED)*x)/157 + 100;
     increment_towards_speed_left(speed_left, 5);
     increment_towards_speed_right(speed_right, 5);
 
   } else if (158 <= x && x <= 315) {
 
-    speed_left = (20*(x-158))/157 + 80;
-    speed_right = (-180*(x-158))/157 + 100;
+    speed_left = ((100-FORWARD_SPEED)*(x-158))/157 + FORWARD_SPEED;
+    speed_right = (-(100+FORWARD_SPEED)*(x-158))/157 + FORWARD_SPEED;
     increment_towards_speed_left(speed_left, 5);
     increment_towards_speed_right(speed_right, 5);
 
