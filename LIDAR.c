@@ -180,7 +180,7 @@ int x_loc = pixy_target_x_loc();
         XMC_Delay(20);
         return false;
       }
-      bool close = (distance_MM < 500.0);
+      bool close = (distance_mm < 500.0);
       if(close){
         if(angle_deg >=345){
           count_left++;
@@ -193,79 +193,90 @@ int x_loc = pixy_target_x_loc();
     }  
   }
   // check if nothing is in front of us
-  if((count_left + count_right) == 0){
+  if((count_left + count_right) == 0)
+  {
     return true;
   }
-  else if(x_loc <157){
+  else if(x_loc <157)
+  {
     //turn left
-    if(count_left == 0){
-    int16_t speed_left= -50;
-    int16_t speed_right = 50;
-    for(int i = 0; i < 10; i ++){
-    increment_towards_speed_left(speed_left, 5);
-    increment_towards_speed_right(speed_right, 5);
-    XMC_Delay(2);
-    }
-    
+    if(count_left == 0)
+    {
+      int16_t speed_left= -50;
+      int16_t speed_right = 50;
+      for(int i = 0; i < 10; i ++)
+      {
+        increment_towards_speed_left(speed_left, 5);
+        increment_towards_speed_right(speed_right, 5);
+        XMC_Delay(2);
+      }
     }
     //turn right 
-    else if(count_right == 0){
-    int16_t speed_left= 50;
-    int16_t speed_right = -50;
-    for(int i = 0; i < 10; i ++){
-    increment_towards_speed_left(speed_left, 5);
-    increment_towards_speed_right(speed_right, 5);
-    XMC_Delay(2);
+    else if(count_right == 0)
+    {
+      int16_t speed_left= 50;
+      int16_t speed_right = -50;
+      for(int i = 0; i < 10; i ++)
+      {
+        increment_towards_speed_left(speed_left, 5);
+        increment_towards_speed_right(speed_right, 5);
+        XMC_Delay(2);
+      }
     }
     //turn left
-    else{
-    int16_t speed_left= -50;
-    int16_t speed_right = 50;
-    for(int i = 0; i < 10; i ++){
-    increment_towards_speed_left(speed_left, 5);
-    increment_towards_speed_right(speed_right, 5);
-    XMC_Delay(2);
+    else
+    {
+      int16_t speed_left= -50;
+      int16_t speed_right = 50;
+      for(int i = 0; i < 10; i ++)
+      {
+        increment_towards_speed_left(speed_left, 5);
+        increment_towards_speed_right(speed_right, 5);
+        XMC_Delay(2);
+      }
     }
-    }
-
-    }  
   }
-  else{
+  else
+  {
     //turn right
-    if(count_right == 0){
-    int16_t speed_left= 50;
-    int16_t speed_right = -50;
-    for(int i = 0; i < 10; i ++){
-    increment_towards_speed_left(speed_left, 5);
-    increment_towards_speed_right(speed_right, 5);
-    XMC_Delay(2);
-    }
-    
+    if(count_right == 0)
+    {
+      int16_t speed_left= 50;
+      int16_t speed_right = -50;
+      for(int i = 0; i < 10; i ++)
+      {
+        increment_towards_speed_left(speed_left, 5);
+        increment_towards_speed_right(speed_right, 5);
+        XMC_Delay(2);
+      } 
     }
     //turn left 
-    else if(count_left == 0){
-    int16_t speed_left= -50;
-    int16_t speed_right = 50;
-    for(int i = 0; i < 10; i ++){
-    increment_towards_speed_left(speed_left, 5);
-    increment_towards_speed_right(speed_right, 5);
-    XMC_Delay(2);
+    else if(count_left == 0)
+    {
+      int16_t speed_left= -50;
+      int16_t speed_right = 50;
+      for(int i = 0; i < 10; i ++)
+      {
+        increment_towards_speed_left(speed_left, 5);
+        increment_towards_speed_right(speed_right, 5);
+        XMC_Delay(2);
+      }
     }
     //turn right
-    else{
-    int16_t speed_left= 50;
-    int16_t speed_right = -50;
-    for(int i = 0; i < 10; i ++){
-    increment_towards_speed_left(speed_left, 5);
-    increment_towards_speed_right(speed_right, 5);
-    XMC_Delay(2);
-    }
-    }
-
-    }  
+    else
+    {
+      int16_t speed_left= 50;
+      int16_t speed_right = -50;
+      for(int i = 0; i < 10; i ++)
+      {
+          increment_towards_speed_left(speed_left, 5);
+          increment_towards_speed_right(speed_right, 5);
+          XMC_Delay(2);
+      }
+    } 
   }
   // return false because most recent lidar scan detected someone
-  reutrn false;
+  return false;
 }
 
 

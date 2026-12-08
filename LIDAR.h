@@ -11,6 +11,8 @@
 #include "cy_utils.h"
 #include <stdio.h>
 #include <stdbool.h>
+#include "pathfinding.h"
+#include "motors.h"
 // 363 = 2000 / 5.5 
 // 2000 samples per rotation and 5.5 Hz rotation frequency
 // NUMOFBYTES is num of bytes transmitted for 1 full rotation.
