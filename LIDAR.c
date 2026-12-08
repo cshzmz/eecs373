@@ -174,10 +174,17 @@ int x_loc = pixy_target_x_loc();
       bool object_in_front_angle = (angle_deg >= 345.0 ) || (angle_deg <=20.0);
       //valid distance is if lidar point is within 0.2 meters of front of lidar.
       bool super_close =  (distance_mm < 200.0);
-      
+      //if there is an object very close to us we will back up.
+
       if((object_in_front_angle) && (super_close)){
-        move(-50);
-        XMC_Delay(20);
+      int16_t speed_left= -80;
+      int16_t speed_right = -80;
+      for(int i = 0; i < 20; i ++)
+      {
+        increment_towards_speed_left(speed_left, 5);
+        increment_towards_speed_right(speed_right, 5);
+      }
+        XMC_Delay(50);
         return false;
       }
       bool close = (distance_mm < 500.0);
@@ -199,80 +206,87 @@ int x_loc = pixy_target_x_loc();
   }
   else if(x_loc <157)
   {
-    //turn left
+    //if target is left of use and there is nothing front left then turn left.
     if(count_left == 0)
     {
-      int16_t speed_left= -50;
-      int16_t speed_right = 50;
-      for(int i = 0; i < 10; i ++)
+      int16_t speed_left= -80;
+      int16_t speed_right = 80;
+      for(int i = 0; i < 20; i ++)
       {
         increment_towards_speed_left(speed_left, 5);
         increment_towards_speed_right(speed_right, 5);
-        XMC_Delay(2);
       }
+      
     }
-    //turn right 
+    //if nothing is in right front then turn right
     else if(count_right == 0)
     {
-      int16_t speed_left= 50;
-      int16_t speed_right = -50;
-      for(int i = 0; i < 10; i ++)
+      int16_t speed_left= 80;
+      int16_t speed_right = -80;
+      for(int i = 0; i < 20; i ++)
       {
         increment_towards_speed_left(speed_left, 5);
         increment_towards_speed_right(speed_right, 5);
-        XMC_Delay(2);
+        
       }
+      XMC_Delay(50);
     }
     //turn left
     else
     {
-      int16_t speed_left= -50;
-      int16_t speed_right = 50;
-      for(int i = 0; i < 10; i ++)
+      int16_t speed_left= -80;
+      int16_t speed_right = 80;
+      for(int i = 0; i < 20; i ++)
       {
         increment_towards_speed_left(speed_left, 5);
         increment_towards_speed_right(speed_right, 5);
         XMC_Delay(2);
       }
+      XMC_Delay(50);
     }
   }
+  // if target is to right side of robot
+  // logic similar to if statements above.
   else
   {
     //turn right
     if(count_right == 0)
     {
-      int16_t speed_left= 50;
-      int16_t speed_right = -50;
-      for(int i = 0; i < 10; i ++)
+      int16_t speed_left= 80;
+      int16_t speed_right = -80;
+      for(int i = 0; i < 20; i ++)
       {
         increment_towards_speed_left(speed_left, 5);
         increment_towards_speed_right(speed_right, 5);
-        XMC_Delay(2);
+        
       } 
+      XMC_Delay(50);
     }
     //turn left 
     else if(count_left == 0)
     {
-      int16_t speed_left= -50;
-      int16_t speed_right = 50;
-      for(int i = 0; i < 10; i ++)
+      int16_t speed_left= -80;
+      int16_t speed_right = 80;
+      for(int i = 0; i < 20; i ++)
       {
         increment_towards_speed_left(speed_left, 5);
         increment_towards_speed_right(speed_right, 5);
-        XMC_Delay(2);
+        
       }
+      XMC_Delay(50);
     }
     //turn right
     else
     {
-      int16_t speed_left= 50;
-      int16_t speed_right = -50;
-      for(int i = 0; i < 10; i ++)
+      int16_t speed_left= 80;
+      int16_t speed_right = -80;
+      for(int i = 0; i < 20; i ++)
       {
           increment_towards_speed_left(speed_left, 5);
           increment_towards_speed_right(speed_right, 5);
-          XMC_Delay(2);
+          
       }
+      XMC_Delay(50);
     } 
   }
   // return false because most recent lidar scan detected someone
