@@ -40,7 +40,12 @@ int pixy_target_x_loc()
         PC_PH header;
         PC_OBJ_BLK block;
         uint8_t ret = PC_GetBlock(&header, &block);
-        if(ret == PC_OK)return block.x;
+        if(ret == PC_OK)
+        {
+          char* message = "found block\n";
+          UART_Write(XBEE_UART_CH, (uint8_t*)message, strlen(message));
+          return block.x;
+        }
         break;
       case PC_STATUS_IDLE:
         PC_Request_Block(REQUEST_TYPE_BLOCKS, RQ_PAYLOAD_LEN_BLOCKS, SIGMAP(SIGNATURE), 0x01);

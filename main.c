@@ -76,6 +76,9 @@ void USIC1_0_IRQHandler(void)
 
   do_thing(command);
 
+  UART_Write(XBEE_UART_CH, &command, 1);
+
+
   return;
 }
 
@@ -99,7 +102,6 @@ int main(void)
   }
 
   PC_Init();
-  state = MANUAL;
   state = IDLE;
 
   // // enable all IRQ
@@ -110,39 +112,22 @@ int main(void)
 
   for (;;)
   {
-    // test_pixy_cam();
     if(state == AUTOMATIC)
     {
-      char* message1 = "start pixy scan\n";
-      UART_Write(XBEE_UART_CH, (uint8_t*)message1, strlen(message1));
       //time where we just go towards pixycam
       for(int i = 0; i < 20000; i ++){
         follow_pixy();
       }
-      //char* message2 = "end pixy scan\n";
-      // UART_Write(XBEE_UART_CH, (uint8_t*)message2, strlen(message2));
-
       //start scan
       char* message3 = "start lidar scan\n";
       move(0);
       UART_Write(XBEE_UART_CH, (uint8_t*)message3, strlen(message3));
       //lidar scan will return true if nothing in front.
-      while( ! (lidar_scan(XMC_UART0_CH1))){
+      while(!(lidar_scan(XMC_UART0_CH1))){
         char* message_final = "Detected Object Stop \n";
         UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
+        state = MANUAL;
       }
-      
-      //end scan
-      //char* message4 = " end lidar scan\n";
-      // UART_Write(XBEE_UART_CH, (uint8_t*)message4, strlen(message4));
-
-      // if(object){
-      //   move(0);
-      //   char* message_final = "Detected Object Stop \n";
-      //   UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
-      //   // return 0;
-      //   // move_around();
-      // }
     }
     else if(state == MANUAL)
     {
@@ -150,23 +135,23 @@ int main(void)
       {
         increment_towards_speed_left(-40, 1);
         increment_towards_speed_right(80, 1);
-        printf("turning left\n");
+        // printf("turning left\n");
       }
       else if(command == 'd')
       {
         increment_towards_speed_left(80, 1);
         increment_towards_speed_right(-40, 1);
-        printf("turning right\n");
+        // printf("turning right\n");
       }
       else if(command == 'w')
       {
-        increment_towards_speed(50, 1);
-        printf("moving forward: %d\n", speed);
+        increment_towards_speed(80, 1);
+        // printf("moving forward: %d\n", speed);
       }
       else if(command == 's')
       {
-        increment_towards_speed(-50, 1);
-        printf("moving back: %d\n", speed);
+        increment_towards_speed(-80, 1);
+        // printf("moving back: %d\n", speed);
       }
     }
     else {
