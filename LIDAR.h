@@ -18,7 +18,7 @@
 // NUMOFBYTES is num of bytes transmitted for 1 full rotation.
 #define NUMOFBYTES (365 * 5)
 #define XBEE_UART_CH  XMC_USIC1_CH0
-
+#define LIDAR_UART_CH XMC_USIC0_CH1
 
 // Does a scan of the sourroundings and if there is a object in front will return true
 // Note: Will probably remove all the printf lines in this function later
