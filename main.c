@@ -123,7 +123,7 @@ int main(void)
       move(0);
       UART_Write(XBEE_UART_CH, (uint8_t*)message3, strlen(message3));
       //lidar scan will return true if nothing in front.
-      while(!(lidar_scan(XMC_UART0_CH1))){
+      while(!(lidar_scan(LIDAR_UART_CH))){
         char* message_final = "Detected Object Stop \n";
         UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
         state = MANUAL;
@@ -135,24 +135,16 @@ int main(void)
       {
         increment_towards_speed_left(-50, 1);
         increment_towards_speed_right(80, 1);
-        // printf("turning left\n");
       }
       else if(command == 'd')
       {
         increment_towards_speed_left(80, 1);
         increment_towards_speed_right(-50, 1);
-        // printf("turning right\n");
       }
       else if(command == 'w')
-      {
-        increment_towards_speed(80, 1);
-        // printf("moving forward: %d\n", speed);
-      }
+        {increment_towards_speed(80, 1);}
       else if(command == 's')
-      {
-        increment_towards_speed(-80, 1);
-        // printf("moving back: %d\n", speed);
-      }
+        {increment_towards_speed(-80, 1);}
     }
     else {
       increment_towards_speed(0, 1);
