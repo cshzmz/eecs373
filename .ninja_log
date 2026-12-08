@@ -89,3 +89,13 @@
 1	22	1796615626791134353	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/XBee.o	ca7365e2adc5fdc4
 2	55	1796615626791134353	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/main.o	274ca71705a1bfb7
 55	74	1796615626843135442	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	75942a6db71a7587
+8	215	1796696661397388393	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/pathfinding.o	3b20a856d3466b39
+5	230	1796696661393388311	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/LIDAR.o	94312e086819f1a1
+7	239	1796696661397388393	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/main.o	274ca71705a1bfb7
+239	340	1796696661629393220	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	75942a6db71a7587
+9	305	1796697175516129914	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/pathfinding.o	3b20a856d3466b39
+305	422	1796697175812136118	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	75942a6db71a7587
+5	197	1796697241413511355	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/main.o	274ca71705a1bfb7
+197	310	1796697241605515382	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	75942a6db71a7587
+8	276	1796697471246316263	/home/carloshm/Documents/school/semester7/eecs373/AutonomousVehicle/build/Debug/local/main.o	274ca71705a1bfb7
+277	391	1796697471514321790	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	75942a6db71a7587

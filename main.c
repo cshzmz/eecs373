@@ -116,7 +116,7 @@ int main(void)
       char* message1 = "start pixy scan\n";
       UART_Write(XBEE_UART_CH, (uint8_t*)message1, strlen(message1));
 
-      for(int i = 0; i < 1000000; i ++){
+      for(int i = 0; i < 100000; i ++){
         follow_pixy();
       }
       //char* message2 = "end pixy scan\n";
@@ -136,7 +136,8 @@ int main(void)
         move(0);
         char* message_final = "Detected Object Stop \n";
         UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
-        return 0;
+        // return 0;
+        // move_around();
       }
     }
     else if(state == MANUAL)

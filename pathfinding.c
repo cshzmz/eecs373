@@ -48,6 +48,7 @@ int pixy_target_x_loc()
       default:
         break;
     }
+    ++count;
   }
   return -1;
 }
