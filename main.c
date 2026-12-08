@@ -115,8 +115,8 @@ int main(void)
     {
       char* message1 = "start pixy scan\n";
       UART_Write(XBEE_UART_CH, (uint8_t*)message1, strlen(message1));
-
-      for(int i = 0; i < 100000; i ++){
+      //time where we just go towards pixycam
+      for(int i = 0; i < 20000; i ++){
         follow_pixy();
       }
       //char* message2 = "end pixy scan\n";

@@ -114,16 +114,16 @@ bool lidar_scan(XMC_USIC_CH_t* channel)
 
   for (int i = 0; i < NUMOFBYTES; i++)
   {
-    //int while_counter = 0;
+    int while_counter = 0;
     while( ! (XMC_UART_CH_GetStatusFlag(channel) & XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED))
     {
-      // while_counter++;
-      // if(while_counter >500000){
-      //     Lidar_Stuck(channel);
-      // char* message_fail = "Lidar Stuck Data\n";
-      // UART_Write(XBEE_UART_CH, (uint8_t*)message_fail, strlen(message_fail));
-      //     return false;
-      // }
+      while_counter++;
+       if(while_counter >200000000){
+           Lidar_Stuck(channel);
+       char* message_fail = "Lidar Stuck Data\n";
+       UART_Write(XBEE_UART_CH, (uint8_t*)message_fail, strlen(message_fail));
+           return false;
+       }
       //wait until receive everything
 
     }
@@ -172,22 +172,30 @@ int x_loc = pixy_target_x_loc();
     {
       // if point angle is greater than 345 or less than 20 degrees then obj is in front of us
       bool object_in_front_angle = (angle_deg >= 345.0 ) || (angle_deg <=20.0);
-      //valid distance is if lidar point is within 0.2 meters of front of lidar.
-      bool super_close =  (distance_mm < 200.0);
+      //valid distance is if lidar point is within 0.5 meters of front of lidar.
+      bool super_close =  (distance_mm < 500.0);
       //if there is an object very close to us we will back up.
 
       if((object_in_front_angle) && (super_close)){
       int16_t speed_left= -80;
       int16_t speed_right = -80;
-      for(int i = 0; i < 20; i ++)
+      for(int j = 0; j < 20; j ++)
       {
         increment_towards_speed_left(speed_left, 5);
         increment_towards_speed_right(speed_right, 5);
       }
-        XMC_Delay(50);
+        XMC_Delay(40);
+       speed_left= 0;
+       speed_right = 0;
+      for(int j = 0; j < 20; j ++)
+      {
+        increment_towards_speed_left(speed_left, 5);
+        increment_towards_speed_right(speed_right, 5);
+      }
         return false;
       }
-      bool close = (distance_mm < 500.0);
+      //if there is an object 1m or closer then start the turning sequence. 
+      bool close = (distance_mm < 1000.0);
       if(close){
         if(angle_deg >=345){
           count_left++;
@@ -216,6 +224,7 @@ int x_loc = pixy_target_x_loc();
         increment_towards_speed_left(speed_left, 5);
         increment_towards_speed_right(speed_right, 5);
       }
+      XMC_Delay(40);
       
     }
     //if nothing is in right front then turn right
@@ -229,7 +238,7 @@ int x_loc = pixy_target_x_loc();
         increment_towards_speed_right(speed_right, 5);
         
       }
-      XMC_Delay(50);
+      XMC_Delay(40);
     }
     //turn left
     else
@@ -242,7 +251,7 @@ int x_loc = pixy_target_x_loc();
         increment_towards_speed_right(speed_right, 5);
         XMC_Delay(2);
       }
-      XMC_Delay(50);
+      XMC_Delay(40);
     }
   }
   // if target is to right side of robot
@@ -260,7 +269,7 @@ int x_loc = pixy_target_x_loc();
         increment_towards_speed_right(speed_right, 5);
         
       } 
-      XMC_Delay(50);
+      XMC_Delay(40);
     }
     //turn left 
     else if(count_left == 0)
@@ -273,7 +282,7 @@ int x_loc = pixy_target_x_loc();
         increment_towards_speed_right(speed_right, 5);
         
       }
-      XMC_Delay(50);
+      XMC_Delay(40);
     }
     //turn right
     else
@@ -286,9 +295,16 @@ int x_loc = pixy_target_x_loc();
           increment_towards_speed_right(speed_right, 5);
           
       }
-      XMC_Delay(50);
+      XMC_Delay(40);
     } 
-  }
+  } // stop and do another scan
+  int16_t speed_left= 0;
+      int16_t speed_right = 0;
+      for(int i = 0; i < 20; i ++)
+      {
+        increment_towards_speed_left(speed_left, 5);
+        increment_towards_speed_right(speed_right, 5);
+      }
   // return false because most recent lidar scan detected someone
   return false;
 }
