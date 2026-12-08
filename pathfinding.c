@@ -32,7 +32,7 @@ int pixy_target_x_loc()
 {
   // if we attempt to capture the target 10 times and can't return -1
   uint8_t count = 0;
-  while(count < 10)
+  while(count < 20)
   {
     switch(PC_Poll())
     {

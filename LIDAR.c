@@ -1,6 +1,7 @@
 #include "LIDAR.h"
 // our array where we will store 1 rotation
 static uint8_t storage[NUMOFBYTES];
+//lidar_scan will return true if nothing is in front of robot
 bool lidar_scan(XMC_USIC_CH_t* channel)
 {
   
@@ -146,7 +147,10 @@ bool lidar_scan(XMC_USIC_CH_t* channel)
   }
   printf("end \n" );
 #endif 
-  uint8_t count = 0;
+  uint8_t count_left = 0;
+  uint8_t count_right = 0;
+int x_loc = pixy_target_x_loc();
+
   for (int i = 0 ; i < (NUMOFBYTES / 5); i++)
   {
     uint8_t byte0 = storage[5 * i];
@@ -168,21 +172,100 @@ bool lidar_scan(XMC_USIC_CH_t* channel)
     {
       // if point angle is greater than 345 or less than 20 degrees then obj is in front of us
       bool object_in_front_angle = (angle_deg >= 345.0 ) || (angle_deg <=20.0);
-      //valid distance is if lidar point is within 1 meters of front of lidar.
-      bool valid_distance =  (distance_mm < 500.0);
-      if((object_in_front_angle) && (valid_distance)){count++;}
+      //valid distance is if lidar point is within 0.2 meters of front of lidar.
+      bool super_close =  (distance_mm < 200.0);
+      
+      if((object_in_front_angle) && (super_close)){
+        move(-50);
+        XMC_Delay(20);
+        return false;
+      }
+      bool close = (distance_MM < 500.0);
+      if(close){
+        if(angle_deg >=345){
+          count_left++;
+        }
+        else if(angle_deg<=20.0){
+          count_right++;
+        }
+      }
+      
     }  
   }
-  if(count > 0)
-  {
-    printf("Object In front Count = %d \n \r", count);
+  // check if nothing is in front of us
+  if((count_left + count_right) == 0){
     return true;
   }
-  else
-  {
-    printf("No Object in Front Count = %d \n \r",count);
-    return false;
+  else if(x_loc <157){
+    //turn left
+    if(count_left == 0){
+    int16_t speed_left= -50;
+    int16_t speed_right = 50;
+    for(int i = 0; i < 10; i ++){
+    increment_towards_speed_left(speed_left, 5);
+    increment_towards_speed_right(speed_right, 5);
+    XMC_Delay(2);
+    }
+    
+    }
+    //turn right 
+    else if(count_right == 0){
+    int16_t speed_left= 50;
+    int16_t speed_right = -50;
+    for(int i = 0; i < 10; i ++){
+    increment_towards_speed_left(speed_left, 5);
+    increment_towards_speed_right(speed_right, 5);
+    XMC_Delay(2);
+    }
+    //turn left
+    else{
+    int16_t speed_left= -50;
+    int16_t speed_right = 50;
+    for(int i = 0; i < 10; i ++){
+    increment_towards_speed_left(speed_left, 5);
+    increment_towards_speed_right(speed_right, 5);
+    XMC_Delay(2);
+    }
+    }
+
+    }  
   }
+  else{
+    //turn right
+    if(count_right == 0){
+    int16_t speed_left= 50;
+    int16_t speed_right = -50;
+    for(int i = 0; i < 10; i ++){
+    increment_towards_speed_left(speed_left, 5);
+    increment_towards_speed_right(speed_right, 5);
+    XMC_Delay(2);
+    }
+    
+    }
+    //turn left 
+    else if(count_left == 0){
+    int16_t speed_left= -50;
+    int16_t speed_right = 50;
+    for(int i = 0; i < 10; i ++){
+    increment_towards_speed_left(speed_left, 5);
+    increment_towards_speed_right(speed_right, 5);
+    XMC_Delay(2);
+    }
+    //turn right
+    else{
+    int16_t speed_left= 50;
+    int16_t speed_right = -50;
+    for(int i = 0; i < 10; i ++){
+    increment_towards_speed_left(speed_left, 5);
+    increment_towards_speed_right(speed_right, 5);
+    XMC_Delay(2);
+    }
+    }
+
+    }  
+  }
+  // return false because most recent lidar scan detected someone
+  reutrn false;
 }
 
 

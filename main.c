@@ -126,19 +126,23 @@ int main(void)
       char* message3 = "start lidar scan\n";
       move(0);
       UART_Write(XBEE_UART_CH, (uint8_t*)message3, strlen(message3));
-      bool object = lidar_scan(XMC_UART0_CH1);
+      //lidar scan will return true if nothing in front.
+      while( ! (lidar_scan(XMC_UART0_CH1))){
+        char* message_final = "Detected Object Stop \n";
+        UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
+      }
       
       //end scan
       //char* message4 = " end lidar scan\n";
       // UART_Write(XBEE_UART_CH, (uint8_t*)message4, strlen(message4));
 
-      if(object){
-        move(0);
-        char* message_final = "Detected Object Stop \n";
-        UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
-        // return 0;
-        // move_around();
-      }
+      // if(object){
+      //   move(0);
+      //   char* message_final = "Detected Object Stop \n";
+      //   UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
+      //   // return 0;
+      //   // move_around();
+      // }
     }
     else if(state == MANUAL)
     {
