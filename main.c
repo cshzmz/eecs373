@@ -131,8 +131,8 @@ int main(void)
       move(0);
       // lidar scan will return true if nothing in front.
       while(!(lidar_scan(LIDAR_UART_CH))){
-        // char* message_final = "Detected Object Stop \n";
-        // UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
+        char* message_final = "Avoiding object \n";
+        UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
         //state = MANUAL;
         if (state != AUTOMATIC)
         {
@@ -148,18 +148,34 @@ int main(void)
     {
       if(command == 'a')
       {
-        increment_towards_speed_left(-70, 1);
-        increment_towards_speed_right(70, 1);
+        for (int i = 0; i < 500000; i ++){
+          increment_towards_speed_left(-70, 1);
+          increment_towards_speed_right(70, 1);
+        }
+        command = '0';
       }
       else if(command == 'd')
       {
-        increment_towards_speed_left(70, 1);
-        increment_towards_speed_right(-70, 1);
+        for (int i = 0; i < 500000; i ++){
+          increment_towards_speed_left(70, 1);
+          increment_towards_speed_right(-70, 1);
+        }
+        command = '0';
       }
-      else if(command == 'w')
-        {increment_towards_speed(70, 1);}
-      else if(command == 's')
-        {increment_towards_speed(-70, 1);}
+      else if(command == 'w') {
+        for (int i = 0; i < 500000; i ++){
+          increment_towards_speed(70, 1);
+        }
+        command = '0';
+      }
+      else if(command == 's') {
+        for (int i = 0; i < 500000; i ++){
+          increment_towards_speed(-70, 1);
+        }
+        command = '0';
+      }
+      else
+        {increment_towards_speed(0, 1);}
     }
     else {
       increment_towards_speed(0, 1);
