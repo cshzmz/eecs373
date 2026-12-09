@@ -240,3 +240,8 @@
 196	271	1796796532924059026	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	f4e64bf1f3b6827f
 14	190	1796796661720628238	/Users/augustinecabello/eecs373/eecs373/build/Debug/local/pathfinding.o	5fe066f5aad70ad3
 190	267	1796796661896904526	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	f4e64bf1f3b6827f
+15	204	1796798220797801191	/Users/augustinecabello/eecs373/eecs373/build/Debug/local/main.o	e0797503dfcd18f3
+14	205	1796798220797083026	/Users/augustinecabello/eecs373/eecs373/build/Debug/local/LIDAR.o	982719a113197c0a
+15	201	1796798307764475581	/Users/augustinecabello/eecs373/eecs373/build/Debug/local/main.o	e0797503dfcd18f3
+14	206	1796798307763847957	/Users/augustinecabello/eecs373/eecs373/build/Debug/local/LIDAR.o	982719a113197c0a
+206	287	1796798307955431988	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	f4e64bf1f3b6827f

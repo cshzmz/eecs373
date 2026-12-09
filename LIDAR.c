@@ -2,6 +2,7 @@
 // our array where we will store 1 rotation
 static uint8_t storage[NUMOFBYTES];
 //lidar_scan will return true if nothing is in front of robot
+
 bool lidar_scan(XMC_USIC_CH_t* channel)
 {
   XMC_Delay(20);
@@ -166,6 +167,7 @@ int x_loc = pixy_target_x_loc();
     //if target is left of use and there is nothing front left then turn left.
     if(count_left == 0)
     {
+      turn_num--;
       int16_t speed_left= -80;
       int16_t speed_right = 80;
       for(int i = 0; i < 20; i ++)
@@ -179,6 +181,7 @@ int x_loc = pixy_target_x_loc();
     //if nothing is in right front then turn right
     else if(count_right == 0)
     {
+      turn_num++;
       int16_t speed_left= 80;
       int16_t speed_right = -80;
       for(int i = 0; i < 20; i ++)
@@ -192,6 +195,7 @@ int x_loc = pixy_target_x_loc();
     //turn left
     else
     {
+      turn_num--;
       int16_t speed_left= -80;
       int16_t speed_right = 80;
       for(int i = 0; i < 20; i ++)
@@ -209,6 +213,7 @@ int x_loc = pixy_target_x_loc();
     //turn right
     if(count_right == 0)
     {
+      turn_num++;
       int16_t speed_left= 80;
       int16_t speed_right = -80;
       for(int i = 0; i < 20; i ++)
@@ -222,6 +227,7 @@ int x_loc = pixy_target_x_loc();
     //turn left 
     else if(count_left == 0)
     {
+      turn_num--;
       int16_t speed_left= -80;
       int16_t speed_right = 80;
       for(int i = 0; i < 20; i ++)
@@ -235,6 +241,7 @@ int x_loc = pixy_target_x_loc();
     //turn right
     else
     {
+      turn_num++;
       int16_t speed_left= 80;
       int16_t speed_right = -80;
       for(int i = 0; i < 20; i ++)

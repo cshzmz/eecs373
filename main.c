@@ -59,6 +59,7 @@ extern int _write(int file, char *ptr, int len);
 extern volatile vehicle_state_t state;
 extern volatile uint8_t command;
 static int16_t speed;
+extern int turn_num;
 
 
 // extern volatile vehicle_state_t state;
@@ -131,6 +132,7 @@ int main(void)
       // UART_Write(XBEE_UART_CH, (uint8_t*)message3, strlen(message3));
       move(0);
       // lidar scan will return true if nothing in front.
+      turn_num =0;
       while(!(lidar_scan(LIDAR_UART_CH))){
         char* message_final = "Avoiding object \n";
         UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
@@ -144,6 +146,33 @@ int main(void)
         increment_towards_speed(80, 5);
       }
       XMC_Delay(100);
+      if(turn_num > 0){
+        for(int k =0; k < turn_num;k++){
+          int16_t speed_left=- 80;
+      int16_t speed_right = 80;
+      for(int i = 0; i < 20; i ++)
+      {
+          increment_towards_speed_left(speed_left, 5);
+          increment_towards_speed_right(speed_right, 5);
+          
+      }
+      XMC_Delay(120);
+        }
+      }
+      else if(turn_num < 0){
+        turn_num = abs(turn_num);
+        for(int k =0; k < turn_num;k++){
+          int16_t speed_left= 80;
+      int16_t speed_right = -80;
+      for(int i = 0; i < 20; i ++)
+      {
+          increment_towards_speed_left(speed_left, 5);
+          increment_towards_speed_right(speed_right, 5);
+          
+      }
+      XMC_Delay(120);
+        }
+      }
     }
     else if(state == MANUAL)
     {
