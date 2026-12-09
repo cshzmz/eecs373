@@ -5,8 +5,6 @@ const int16_t FORWARD_SPEED = 80;
 // 315 / 4 = 78.75
 const int16_t MAX_SPEED_THRESHOLD = 79;
 
-static int missed_target_count = 0;
-
 void follow_pixy() {
   int x = pixy_target_x_loc();
 
@@ -32,42 +30,7 @@ void follow_pixy() {
   }
   else if (x == -1)
   {
-    ++missed_target_count;
-    if (missed_target_count > 10000)
-    {
-      increment_towards_speed_left(-80, 5);
-      increment_towards_speed_right(80, 5);
-      int pixy_x = pixy_target_x_loc();
-      while(pixy_x == -1)
-      {
-        uint8_t pixy_x_uint8 = (uint8_t)pixy_x;
-        uint8_t* msg = &pixy_x_uint8;
-        UART_Write(XBEE_UART_CH, msg, 1);
-        for(int i = 0; i<2000; i++){
-        increment_towards_speed_left(-80, 5);
-        increment_towards_speed_right(80, 5);
-        }
-        
-        XMC_Delay(200);
-        for(int i = 0; i<20; i++){
-          pixy_x = pixy_target_x_loc();
-          increment_towards_speed_left(0, 5);
-        increment_towards_speed_right(0, 5);
-        }
-        for(int i = 0; i < 20;i++){
-          pixy_x = pixy_target_x_loc();
-          if (pixy_x != -1)
-          {
-            break;
-          }
-        }
-        if (state != AUTOMATIC)
-        {
-          break;
-        }
-        
-      }
-    }
+   //increment_towards_speed(FORWARD_SPEED, 5);
   }
 
 }
@@ -89,7 +52,6 @@ int pixy_target_x_loc()
         {
           // char* message = "found block\n";
           // UART_Write(XBEE_UART_CH, (uint8_t*)message, strlen(message));
-          missed_target_count = 0;
           return block.x;
         }
         break;

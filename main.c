@@ -125,6 +125,7 @@ int main(void)
       for(int i = 0; i < 100000; i ++){
         follow_pixy();
       }
+      printf("Done following pixy \n");
       //start scan
       // char* message3 = "start lidar scan\n";
       // UART_Write(XBEE_UART_CH, (uint8_t*)message3, strlen(message3));

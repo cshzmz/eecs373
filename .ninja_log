@@ -231,3 +231,12 @@
 183	257	1796788222172911895	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	f4e64bf1f3b6827f
 14	231	1796788628758740722	/Users/augustinecabello/eecs373/eecs373/build/Debug/local/pathfinding.o	5fe066f5aad70ad3
 231	308	1796788628975537772	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	f4e64bf1f3b6827f
+16	184	1796794140815226583	/Users/augustinecabello/eecs373/eecs373/build/Debug/local/pathfinding.o	5fe066f5aad70ad3
+15	202	1796794140814646292	/Users/augustinecabello/eecs373/eecs373/build/Debug/local/LIDAR.o	982719a113197c0a
+202	278	1796794141001074243	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	f4e64bf1f3b6827f
+14	200	1796796300134746706	/Users/augustinecabello/eecs373/eecs373/build/Debug/local/pathfinding.o	5fe066f5aad70ad3
+200	289	1796796300320842144	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	f4e64bf1f3b6827f
+14	196	1796796532742020581	/Users/augustinecabello/eecs373/eecs373/build/Debug/local/main.o	e0797503dfcd18f3
+196	271	1796796532924059026	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	f4e64bf1f3b6827f
+14	190	1796796661720628238	/Users/augustinecabello/eecs373/eecs373/build/Debug/local/pathfinding.o	5fe066f5aad70ad3
+190	267	1796796661896904526	build/APP_KIT_XMC47_RELAX_V1/Debug/mtb-example-xmc-empty-app.elf	f4e64bf1f3b6827f
