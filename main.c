@@ -133,8 +133,16 @@ int main(void)
       while(!(lidar_scan(LIDAR_UART_CH))){
         // char* message_final = "Detected Object Stop \n";
         // UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
-        state = MANUAL;
+        //state = MANUAL;
+        if (state != AUTOMATIC)
+        {
+          break;
+        }
       }
+      for (int i = 0; i < 100000; i ++){
+        increment_towards_speed(80, 5);
+      }
+      XMC_Delay(100);
     }
     else if(state == MANUAL)
     {

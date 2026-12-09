@@ -120,7 +120,7 @@ int x_loc = pixy_target_x_loc();
     if ((c_bit == 1) &&  (s_bit != s_inv) &&  distance_mm > 0)
     {
       // if point angle is greater than 345 or less than 20 degrees then obj is in front of us
-      bool object_in_front_angle = (angle_deg >= 345.0 ) || (angle_deg <=20.0);
+      bool object_in_front_angle = (angle_deg >= 320.0 ) || (angle_deg <=45.0);
       //valid distance is if lidar point is within 0.5 meters of front of lidar.
       bool super_close =  (distance_mm < 500.0);
       //if there is an object very close to us we will back up.
@@ -133,7 +133,7 @@ int x_loc = pixy_target_x_loc();
         increment_towards_speed_left(speed_left, 5);
         increment_towards_speed_right(speed_right, 5);
       }
-      XMC_Delay(40);
+      XMC_Delay(120);
        speed_left= 0;
        speed_right = 0;
       for(int j = 0; j < 20; j ++)
@@ -146,10 +146,10 @@ int x_loc = pixy_target_x_loc();
       //if there is an object 1m or closer then start the turning sequence. 
       bool close = (distance_mm < 1000.0);
       if(close){
-        if(angle_deg >=345){
+        if(angle_deg >=320.0){
           count_left++;
         }
-        else if(angle_deg<=20.0){
+        else if(angle_deg<=45.0){
           count_right++;
         }
       }
@@ -173,7 +173,7 @@ int x_loc = pixy_target_x_loc();
         increment_towards_speed_left(speed_left, 5);
         increment_towards_speed_right(speed_right, 5);
       }
-      XMC_Delay(40);
+      XMC_Delay(120);
       
     }
     //if nothing is in right front then turn right
@@ -187,7 +187,7 @@ int x_loc = pixy_target_x_loc();
         increment_towards_speed_right(speed_right, 5);
         
       }
-      XMC_Delay(40);
+      XMC_Delay(120);
     }
     //turn left
     else
@@ -199,7 +199,7 @@ int x_loc = pixy_target_x_loc();
         increment_towards_speed_left(speed_left, 5);
         increment_towards_speed_right(speed_right, 5);
       }
-      XMC_Delay(40);
+      XMC_Delay(120);
     }
   }
   // if target is to right side of robot
@@ -217,7 +217,7 @@ int x_loc = pixy_target_x_loc();
         increment_towards_speed_right(speed_right, 5);
         
       } 
-      XMC_Delay(40);
+      XMC_Delay(120);
     }
     //turn left 
     else if(count_left == 0)
@@ -230,7 +230,7 @@ int x_loc = pixy_target_x_loc();
         increment_towards_speed_right(speed_right, 5);
         
       }
-      XMC_Delay(40);
+      XMC_Delay(120);
     }
     //turn right
     else
@@ -243,7 +243,7 @@ int x_loc = pixy_target_x_loc();
           increment_towards_speed_right(speed_right, 5);
           
       }
-      XMC_Delay(40);
+      XMC_Delay(120);
     } 
   } // stop and do another scan
   int16_t speed_left= 0;
