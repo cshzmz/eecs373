@@ -102,7 +102,7 @@ int main(void)
   }
 
   PC_Init();
-  state = IDLE;
+  state = MANUAL;
 
   // // enable all IRQ
   // // xbee isr works when this is here, idfk
@@ -112,20 +112,27 @@ int main(void)
 
   for (;;)
   {
-    if(state == AUTOMATIC)
+    if(state == IDLE)
+    {
+      move(0);
+      // test_pixy_cam();
+      // test_motors();
+      // test_xbee();
+    }
+    else if(state == AUTOMATIC)
     {
       //time where we just go towards pixycam
-      for(int i = 0; i < 20000; i ++){
+      for(int i = 0; i < 100000; i ++){
         follow_pixy();
       }
       //start scan
-      char* message3 = "start lidar scan\n";
+      // char* message3 = "start lidar scan\n";
+      // UART_Write(XBEE_UART_CH, (uint8_t*)message3, strlen(message3));
       move(0);
-      UART_Write(XBEE_UART_CH, (uint8_t*)message3, strlen(message3));
-      //lidar scan will return true if nothing in front.
+      // lidar scan will return true if nothing in front.
       while(!(lidar_scan(LIDAR_UART_CH))){
-        char* message_final = "Detected Object Stop \n";
-        UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
+        // char* message_final = "Detected Object Stop \n";
+        // UART_Write(XBEE_UART_CH, (uint8_t*)message_final, strlen(message_final));
         state = MANUAL;
       }
     }
@@ -133,18 +140,18 @@ int main(void)
     {
       if(command == 'a')
       {
-        increment_towards_speed_left(-50, 1);
-        increment_towards_speed_right(80, 1);
+        increment_towards_speed_left(-70, 1);
+        increment_towards_speed_right(70, 1);
       }
       else if(command == 'd')
       {
-        increment_towards_speed_left(80, 1);
-        increment_towards_speed_right(-50, 1);
+        increment_towards_speed_left(70, 1);
+        increment_towards_speed_right(-70, 1);
       }
       else if(command == 'w')
-        {increment_towards_speed(80, 1);}
+        {increment_towards_speed(70, 1);}
       else if(command == 's')
-        {increment_towards_speed(-80, 1);}
+        {increment_towards_speed(-70, 1);}
     }
     else {
       increment_towards_speed(0, 1);

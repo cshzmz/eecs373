@@ -67,7 +67,7 @@ void test_pixy_cam(void)
       break;
     }
     case PC_STATUS_IDLE:
-      PC_Request_Block(REQUEST_TYPE_BLOCKS, RQ_PAYLOAD_LEN_BLOCKS, SIGMAP(0), 0x01);
+      PC_Request_Block(REQUEST_TYPE_BLOCKS, RQ_PAYLOAD_LEN_BLOCKS, SIGMAP(SIGNATURE), 0x01);
       break;
     default:
       break;

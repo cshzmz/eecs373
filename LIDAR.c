@@ -4,57 +4,6 @@ static uint8_t storage[NUMOFBYTES];
 //lidar_scan will return true if nothing is in front of robot
 bool lidar_scan(XMC_USIC_CH_t* channel)
 {
-  
-  // uint16_t XMC_UART_CH_GetReceivedData(XMC_USIC_CH_t *const channel);
-  // //send stop
-  // XMC_UART_CH_Transmit(channel, 0xA5);
-  // XMC_UART_CH_Transmit(channel, 0x40);
-  
-  // XMC_UART_CH_Transmit(channel, 0xA5);
-  // XMC_UART_CH_Transmit(channel, 0x52);
-  // XMC_Delay(5);
-  
-  // printf("Output \r \n");
-  // XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
-  // XMC_Delay(20);
-  // XMC_UART_CH_Transmit(channel, 0xA5);
-  // XMC_UART_CH_Transmit(channel, 0x52);
-        
-  // for(int i = 0; i < 10; i++)
-  // {
-  //   int while_counter =0;
-  //   while(!(XMC_UART_CH_GetStatusFlag(channel) & XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED))
-  //   {
-  //     while_counter++;
-  //     if(while_counter >100000)
-  //     {
-  //       Lidar_Stuck(channel);
-  //       return false;
-  //     }
-  //   //wait until receive everything
-  //   }
-  //   XMC_UART_CH_ClearStatusFlag(channel,XMC_UART_CH_STATUS_FLAG_RECEIVE_FRAME_FINISHED);
-
-  //   volatile uint16_t message = (uint16_t)(XMC_UART_CH_GetReceivedData(channel) & 0xFF);
-
-  //   if(i == 0)
-  //   {
-  //     int first_counter = 0;
-  //     while(message != 0xA5)
-  //     {
-  //       first_counter++;
-  //       if(first_counter >100000)
-  //       {
-  //         Lidar_Stuck(channel);
-  //         return false;
-  //       }
-  //       message = (uint16_t) (XMC_UART_CH_GetReceivedData	(	 channel	) & 0xFF) ;
-  //     }
-  //   }
-  //   printf("%x \r" , message);
-  // }
-  // printf("\n\r");
-
   XMC_Delay(20);
   volatile uint8_t sample_byte = 0;
         //global
@@ -97,8 +46,8 @@ bool lidar_scan(XMC_USIC_CH_t* channel)
         if(first_counter >100000)
         {
           Lidar_Stuck(channel);
-          char* message_fail = "Lidar Stuck Status\n";
-          UART_Write(XBEE_UART_CH, (uint8_t*)message_fail, strlen(message_fail));
+          // char* message_fail = "Lidar Stuck Status\n";
+          // UART_Write(XBEE_UART_CH, (uint8_t*)message_fail, strlen(message_fail));
           return false;
         }
         info[0] = (uint16_t) (XMC_UART_CH_GetReceivedData	(	 channel	) & 0xFF) ;
@@ -107,10 +56,10 @@ bool lidar_scan(XMC_USIC_CH_t* channel)
     //printf("%x \r" , message);
   }
   //printf("\n");
-  printf("New Info");
-  for(int i = 0; i < 7; i++)
-  {printf("%x " , info[i]);}
-  printf("\n \r");
+  // printf("New Info");
+  // for(int i = 0; i < 7; i++)
+  // {printf("%x " , info[i]);}
+  // printf("\n \r");
 
   for (int i = 0; i < NUMOFBYTES; i++)
   {
@@ -120,8 +69,8 @@ bool lidar_scan(XMC_USIC_CH_t* channel)
       while_counter++;
        if(while_counter >200000000){
            Lidar_Stuck(channel);
-       char* message_fail = "Lidar Stuck Data\n";
-       UART_Write(XBEE_UART_CH, (uint8_t*)message_fail, strlen(message_fail));
+      //  char* message_fail = "Lidar Stuck Data\n";
+      //  UART_Write(XBEE_UART_CH, (uint8_t*)message_fail, strlen(message_fail));
            return false;
        }
       //wait until receive everything
@@ -137,7 +86,7 @@ bool lidar_scan(XMC_USIC_CH_t* channel)
   XMC_UART_CH_Transmit	(	channel, 0xA5)	;
   XMC_UART_CH_Transmit	(	channel, 0x25)	;
   XMC_Delay(5);
-  printf("Done \n \r");
+  // printf("Done \n \r");
   //Only print the entire storage array if we are trying to debug the lidar
 #ifdef LIDAR_DEBUG
   for(int i = 0; i < NUMOFBYTES ; i ++)
@@ -184,7 +133,7 @@ int x_loc = pixy_target_x_loc();
         increment_towards_speed_left(speed_left, 5);
         increment_towards_speed_right(speed_right, 5);
       }
-        XMC_Delay(40);
+      XMC_Delay(40);
        speed_left= 0;
        speed_right = 0;
       for(int j = 0; j < 20; j ++)
@@ -249,7 +198,6 @@ int x_loc = pixy_target_x_loc();
       {
         increment_towards_speed_left(speed_left, 5);
         increment_towards_speed_right(speed_right, 5);
-        XMC_Delay(2);
       }
       XMC_Delay(40);
     }
